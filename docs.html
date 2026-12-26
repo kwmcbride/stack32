@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stack32 manual</title>
+  <meta name="description" content="How to use Stack32, the RPN calculator for iPhone, iPad and Android: units, equations, function keys, statistics and every key.">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="wrap top">
+  <span class="home"><img src="assets/icon.svg" alt="" width="34" height="34">Stack32</span>
+  <nav aria-label="Pages">
+    <a href="docs.html" aria-current="page">Manual</a>
+    <a href="support.html">Support</a>
+  </nav>
+</header>
+
+<div class="wrap page-head">
+  <h1>Stack32 manual</h1>
+  <p>Every key and tool, with worked examples. If RPN is new to you, start with the <a href="#rpn">stack</a>.</p>
+</div>
+
+<div class="wrap docs-layout">
+
+  <!-- Sidebar -->
+  <nav class="docs-sidebar" aria-label="Contents">
+    <h2>Contents</h2>
+    <ul>
+      <li><a href="#intro">Introduction</a></li>
+      <li><a href="#tour">Quick Tour</a></li>
+      <li><a href="#layout">Keyboard Layout</a></li>
+      <li><a href="#display">Display</a></li>
+      <li><a href="#rpn">RPN Stack</a></li>
+      <li><a href="#entry">Number Entry</a></li>
+      <li><a href="#arithmetic">Arithmetic</a></li>
+      <li><a href="#scientific">Scientific</a></li>
+      <li><a href="#trig">Trig &amp; Hyperbolic</a></li>
+      <li><a href="#statistics">Statistics</a></li>
+      <li><a href="#memory">Memory (A–Z)</a></li>
+      <li><a href="#units">Units Mode</a></li>
+      <li><a href="#unit-catalog">Unit Catalog</a></li>
+      <li><a href="#conversions">Conversions</a></li>
+      <li><a href="#fractions">Fractions</a></li>
+      <li><a href="#solver">Equations</a></li>
+      <li><a href="#evaluate">Evaluate</a></li>
+      <li><a href="#solve">Solve</a></li>
+      <li><a href="#integrate">Integrate</a></li>
+      <li><a href="#graphing">Graphs</a></li>
+      <li><a href="#function-keys">Function Keys</a></li>
+      <li><a href="#base">Base &amp; Bitwise</a></li>
+      <li><a href="#clipboard">Clipboard</a></li>
+      <li><a href="#display-modes">Display Modes</a></li>
+      <li><a href="#settings">Settings</a></li>
+      <li><a href="#errors">Error Reference</a></li>
+      <li><a href="#tips">Tips &amp; Techniques</a></li>
+      <li><a href="#key-reference">Key Reference</a></li>
+    </ul>
+  </nav>
+
+  <!-- Content -->
+  <main class="docs-content">
+
+    <!-- ── Introduction ── -->
+    <h2 id="intro">Introduction</h2>
+    <p>Stack32 is a scientific calculator built around the Reverse Polish Notation (RPN) input model, inspired by the HP 32SII. RPN places operators <em>after</em> their operands, which eliminates the need for parentheses, reduces keystrokes in chain calculations, and makes intermediate results visible at every step.</p>
+    <p>Engineers and scientists who learned on classic RPN calculators will feel immediately at home. If you are new to RPN, the <a href="#rpn">RPN Stack</a> section walks through the fundamentals in detail.</p>
+    <p>Stack32 extends the classic model with features that make it genuinely useful for modern work: unit-aware arithmetic with dimensional analysis, a built-in equation solver, numeric integration, function graphing, and a comprehensive unit catalog spanning 21 physical categories.</p>
+
+    <div class="callout info">
+      <strong>First launch:</strong> When you open Stack32 for the first time, the display shows <code>0.0000</code> in X. The indicators read <strong>DEG</strong> and <strong>FIX 4</strong>. All 26 memory registers are zero.
+    </div>
+
+    <!-- ── Quick Tour ── -->
+    <h2 id="tour">Quick Tour</h2>
+    <p>Each tool below has its own section with a worked example. On the keypad, <strong>f</strong> is the gold shift key ↰ and <strong>g</strong> is the blue shift key ↱.</p>
+    <table class="doc-table">
+      <thead><tr><th>To do this</th><th>Press</th><th>Read</th></tr></thead>
+      <tbody>
+        <tr><td>Calculate with units</td><td><span class="key-badge">UNIT</span></td><td><a href="#units">Units Mode</a></td></tr>
+        <tr><td>Convert a unit</td><td><span class="key-badge blue">g UNIT</span>, or f and g with 1, 2, 3 or −</td><td><a href="#unit-convert">Converting</a>, <a href="#conversions">Conversion Keys</a></td></tr>
+        <tr><td>Work out a formula</td><td><span class="key-badge blue">g 9</span></td><td><a href="#evaluate">Evaluate</a></td></tr>
+        <tr><td>Find an unknown</td><td><span class="key-badge blue">g 7</span></td><td><a href="#solve">Solve</a></td></tr>
+        <tr><td>Find an area or total</td><td><span class="key-badge blue">g 8</span></td><td><a href="#integrate">Integrate</a></td></tr>
+        <tr><td>Put a formula on a key</td><td>Hold a key with an empty label, such as E</td><td><a href="#function-keys">Function Keys</a></td></tr>
+        <tr><td>Average or fit data</td><td><span class="key-badge">Σ+</span>, then <span class="key-badge blue">g Σ+</span></td><td><a href="#statistics">Statistics</a></td></tr>
+        <tr><td>Reuse an earlier result</td><td><span class="key-badge blue">g x↔y</span></td><td><a href="#tape">Tape</a></td></tr>
+        <tr><td>Undo</td><td><span class="key-badge blue">g ←</span>, or swipe right on the display</td><td><a href="#undo">Undo and redo</a></td></tr>
+      </tbody>
+    </table>
+
+    <!-- ── Keyboard Layout ── -->
+    <h2 id="layout">Keyboard Layout</h2>
+    <p>Stack32 has 7 rows of keys. The top two rows have six keys each. The third row has a double-width ENTER and four single keys. The last four rows each have five keys.</p>
+    <p>Every key has up to three functions:</p>
+    <ul>
+      <li><strong>Primary</strong> — the label on the key face, executed directly.</li>
+      <li><span class="annkey f">f</span> <strong>Gold shift</strong> — the small gold label above the key. Press the gold shift key <span class="key-badge gold">↰</span> first, then the key.</li>
+      <li><span class="annkey g">g</span> <strong>Blue shift</strong> — the small blue label on the lower edge of the key. Press the blue shift key <span class="key-badge blue">↱</span> first, then the key.</li>
+    </ul>
+    <p>When a shift key is active, its indicator appears in the annunciator row. Pressing the same shift key again or choosing a blank slot cancels the shift.</p>
+
+    <h3>Key colours</h3>
+    <table class="doc-table">
+      <thead><tr><th>Colour</th><th>Keys</th><th>Role</th></tr></thead>
+      <tbody>
+        <tr><td>Dark grey</td><td>Most keys</td><td>Standard operations, digits, trig, memory</td></tr>
+        <tr><td>Blue-grey</td><td>÷ × − + and ENTER</td><td>Arithmetic operators and stack entry</td></tr>
+        <tr><td>Amber/gold</td><td>↰</td><td>f-shift — activates gold labels</td></tr>
+        <tr><td>Blue</td><td>↱</td><td>g-shift — activates blue labels</td></tr>
+        <tr><td>Red</td><td>C</td><td>Clear / cancel error</td></tr>
+      </tbody>
+    </table>
+
+    <h3 id="keyboard">Typing on a keyboard</h3>
+    <p>With a keyboard on an iPad, or when the iPad app runs on a Mac, you can type instead of tapping. F and G are the shift keys, so every function can be typed: <code>F S</code> is ASIN and <code>G 7</code> opens Solve.</p>
+    <table class="doc-table">
+      <thead><tr><th>Type</th><th>Key</th></tr></thead>
+      <tbody>
+        <tr><td>0–9 . + − * /</td><td>The same keys</td></tr>
+        <tr><td>Return</td><td>ENTER</td></tr>
+        <tr><td>Delete</td><td>←</td></tr>
+        <tr><td>Forward Delete, or Clear on a number pad</td><td>C</td></tr>
+        <tr><td>Esc</td><td>Cancels a shift, STO, RCL or a message; otherwise C</td></tr>
+        <tr><td>F, G</td><td>Gold shift, blue shift</td></tr>
+        <tr><td>Q, A, L, Y, I, Z</td><td>√x, eˣ, ln, yˣ, 1/x, Σ+</td></tr>
+        <tr><td>M, R, D</td><td>STO, RCL, R↓</td></tr>
+        <tr><td>S, C, T</td><td>SIN, COS, TAN</td></tr>
+        <tr><td>X, N, E</td><td>x↔y, +/-, E</td></tr>
+        <tr><td>K, U</td><td>CONST, UNIT</td></tr>
+        <tr><td>P, H, O</td><td>π, HYP, TO</td></tr>
+        <tr><td>^ ! %</td><td>yˣ, x!, %</td></tr>
+        <tr><td>↓ ↑</td><td>R↓, R↑</td></tr>
+        <tr><td>⌘C, ⌘V</td><td>COPY, PASTE</td></tr>
+        <tr><td>⌘Z, ⇧⌘Z</td><td>Undo, redo</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li>After STO or RCL, a letter is the register itself: <code>M A</code> stores in A.</li>
+      <li>In HEX, A to F are digits.</li>
+      <li>Right after E, a minus sign makes the exponent negative: <code>2E-3</code>.</li>
+      <li>In Equations, Tab moves to the next box and Return runs the calculation. X recalls X from the stack and P enters π.</li>
+      <li>In the equation editor, type the formula as written, such as <code>Y=2*SIN(X)</code>. Put * between two letters. Return saves it.</li>
+    </ul>
+
+    <!-- ── Display ── -->
+    <h2 id="display">Display</h2>
+    <p>The display has two areas: the annunciator row at the top and the number area below it.</p>
+
+    <h3>Annunciator row</h3>
+    <p>The annunciator row runs across the top of the display and shows status indicators. From left to right:</p>
+    <table class="doc-table">
+      <thead><tr><th>Indicator</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>Gear</td><td>Opens <a href="#settings">settings</a></td></tr>
+        <tr><td><code>DEG</code> / <code>RAD</code> / <code>GRAD</code></td><td>Current angle mode for trig functions</td></tr>
+        <tr><td><code>▲</code> / <code>▼</code></td><td>Fraction approximation quality (fraction display only)</td></tr>
+        <tr><td><span class="annkey f">f</span> or <span class="annkey g">g</span></td><td>Shift state: gold f or blue g is pending</td></tr>
+        <tr><td><code>,</code></td><td>Comma decimal is on</td></tr>
+        <tr><td><code>FRAC</code></td><td>Fraction display mode is active</td></tr>
+        <tr><td><code>UNIT</code> or unit symbol</td><td>Units mode is on and Settings → Units → Annunciator is chosen; shows the unit of X when it has one</td></tr>
+        <tr><td><code>HEX</code> / <code>OCT</code> / <code>BIN</code></td><td>Number base, when not decimal</td></tr>
+        <tr><td><code>FIX n</code> / <code>SCI n</code> / <code>ENG n</code> / <code>ALL</code></td><td>Current number display mode</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Number area</h3>
+    <p>The number area shows the X register in large text, right-aligned. When two-row display is enabled in settings, the Y register is shown above X in slightly smaller, dimmer text.</p>
+    <p>Numbers use a fixed-width digit grid so digits never shift position as intermediate results change — this makes it easy to track place values at a glance.</p>
+
+    <h3>Display controls</h3>
+    <p>Everything in the top row except the status indicators can be tapped:</p>
+    <ul>
+      <li><strong>Gear</strong> opens settings.</li>
+      <li><strong>DEG</strong> shows the DEG, RAD and GRAD choices.</li>
+      <li><strong>The unit</strong> of X converts it. In the top row it reads UNIT when X has none, and attaches one.</li>
+      <li><strong>FIX 4</strong> changes the number format, digits, theme, layout and fractions.</li>
+    </ul>
+    <div class="shots">
+      <figure class="shot"><a href="assets/manual/keypad.jpg"><img src="assets/manual/keypad.jpg" alt="12 ENTER 34. Y is above X." width="590" height="1279" loading="lazy"></a><figcaption>12 ENTER 34. Y is above X.</figcaption></figure>
+      <figure class="shot"><a href="assets/manual/angle.jpg"><img src="assets/manual/angle.jpg" alt="Tap DEG for the angle mode." width="590" height="1279" loading="lazy"></a><figcaption>Tap DEG for the angle mode.</figcaption></figure>
+      <figure class="shot"><a href="assets/manual/format.jpg"><img src="assets/manual/format.jpg" alt="Tap FIX 4 for the number format." width="590" height="1279" loading="lazy"></a><figcaption>Tap FIX 4 for the number format.</figcaption></figure>
+    </div>
+
+    <h3 id="themes">Screen themes</h3>
+    <p>Tap <strong>FIX 4</strong>, then tap a sample to change the colours of the screen. The choices are Green, Charcoal, Backlit, LCD, Pink LCD, Blue LCD, Violet, Red LED and Amber. Scroll down and turn on <strong>Frame</strong> to put a dark frame around the screen. It works with every theme. Both choices are remembered.</p>
+    <p>LCD and Pink LCD draw everything in one dark colour, so errors and the shift indicators are not coloured. Red LED and Amber are easy on the eyes in the dark.</p>
+    <div class="shots">
+      <figure class="shot"><a href="assets/manual/theme-red.jpg"><img src="assets/manual/theme-red.jpg" alt="Red LED." width="590" height="1279" loading="lazy"></a><figcaption>Red LED.</figcaption></figure>
+      <figure class="shot"><a href="assets/manual/theme-pink.jpg"><img src="assets/manual/theme-pink.jpg" alt="Pink LCD." width="590" height="1279" loading="lazy"></a><figcaption>Pink LCD.</figcaption></figure>
+      <figure class="shot"><a href="assets/manual/theme-frame.jpg"><img src="assets/manual/theme-frame.jpg" alt="LCD with the frame." width="590" height="1279" loading="lazy"></a><figcaption>LCD with the frame.</figcaption></figure>
+    </div>
+
+    <h3>SHOW — temporary full precision</h3>
+    <p>Tap <strong>g ENTER</strong> to see X with up to 15 digits. The display has room for 13, fewer with an exponent, and a longer number ends in <code>…</code>. Units are hidden to make space. Tap any key to go back to the normal format. That key does nothing else.</p>
+
+    <h3 id="undo">Undo and redo</h3>
+    <p>Press <span class="key-badge blue">g ←</span> (UNDO) or swipe right on the display to undo. Swipe left to redo.</p>
+
+    <h3 id="tape">Tape</h3>
+    <p>Press <span class="key-badge blue">g x↔y</span> (TAPE) to see past calculations, newest at the bottom. A result that carries on into the next step is printed once, so a chain reads as one column.</p>
+    <ul>
+      <li>Tap any number, not only a result, to put it in X with its unit.</li>
+      <li>Touch and hold a number to copy it at full precision.</li>
+      <li>Tap the share button to send the tape as text. <strong>Clear</strong> empties it after confirmation.</li>
+    </ul>
+    <p>The tape keeps the last 500 steps.</p>
+    <div class="shots">
+      <figure class="shot"><a href="assets/manual/tape.jpg"><img src="assets/manual/tape.jpg" alt="75 kg × 9.81 m/s² = 735.75 N, then × 3 m = 2.2073 kJ." width="590" height="1279" loading="lazy"></a><figcaption>75 kg × 9.81 m/s² = 735.75 N, then × 3 m = 2.2073 kJ.</figcaption></figure>
+    </div>
+
+    <!-- ── RPN Stack ── -->
+    <h2 id="rpn">RPN Stack</h2>
+    <p>Stack32 uses a classic 4-level stack with registers T (top), Z, Y, and X (bottom). All arithmetic operations consume their operands from X and Y and deposit the result into X. The stack is the core of all calculation in Stack32.</p>
+
+    <h3>Stack registers</h3>
+    <table class="doc-table">
+      <thead><tr><th>Register</th><th>Role</th></tr></thead>
+      <tbody>
+        <tr><td>X</td><td>Entry register. Numbers are typed here. Most results appear here.</td></tr>
+        <tr><td>Y</td><td>The second operand. Shown as the dim top line when two-row display is on.</td></tr>
+        <tr><td>Z</td><td>Third level. Preserved through single-operand operations.</td></tr>
+        <tr><td>T</td><td>Top of stack. Contents replicate on a stack drop — T is never lost.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>ENTER and stack lift</h3>
+    <p>Pressing <span class="key-badge">ENTER</span> <em>lifts</em> the stack: X → Y, Y → Z, Z → T, and the current X value is preserved for further entry. After ENTER, typing a new digit starts a fresh value in X while the previous value waits in Y.</p>
+    <p><strong>Automatic stack lift</strong> occurs after most operations. After pressing +, −, ×, ÷, √x, SIN, etc., the next digit you type starts a new number in X — you do not need to press ENTER between every entry.</p>
+
+    <div class="callout">
+      <strong>Stack lift rule:</strong> Stack lift is <em>enabled</em> after any operation that produces a result, including RCL. It is <em>disabled</em> after ENTER and after clearing X, so the next number replaces X. While you are typing a number, further digits extend it.
+    </div>
+
+    <h3>Stack manipulation keys</h3>
+    <table class="doc-table">
+      <thead><tr><th>Key</th><th>Stack effect</th></tr></thead>
+      <tbody>
+        <tr><td><span class="key-badge">ENTER</span></td><td>X→Y, Y→Z, Z→T; X unchanged; stack lift disabled</td></tr>
+        <tr><td><span class="key-badge">x↔y</span></td><td>Swaps X and Y; Z and T unchanged</td></tr>
+        <tr><td><span class="key-badge">R↓</span></td><td>Roll down: Y→X, Z→Y, T→Z, X→T</td></tr>
+        <tr><td><span class="key-badge blue">g R↓</span></td><td>Roll up: X→Y, Y→Z, Z→T, T→X</td></tr>
+        <tr><td><span class="key-badge gold">f ENTER</span></td><td>Last X — recalls the value X held just before the last operation</td></tr>
+        <tr><td><span class="key-badge">C</span></td><td>Clears X to 0 (CLx). Does not affect Y, Z, T.</td></tr>
+        <tr><td><span class="key-badge gold">f ←</span> (CLEAR)</td><td>Clear stack, after confirmation — sets X, Y, Z, T all to 0</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Last X</h3>
+    <p>Stack32 records the value of X just before each arithmetic or scientific operation into a hidden "Last X" register. Pressing <span class="key-badge gold">f ENTER</span> (LASTx) pushes Last X onto the stack. This is useful for error recovery, reusing the same operand, and chain calculations.</p>
+    <p><strong>Example</strong> — divide 36 and 48 both by 6:</p>
+    <pre>6 ENTER 36 x↔y ÷   → 6    |   f ENTER [Last X = 6]   48 x↔y ÷   → 8</pre>
+
+    <!-- ── Number Entry ── -->
+    <h2 id="entry">Number Entry</h2>
+    <p>Type digits 0–9 to build a number in X. The decimal point key <span class="key-badge">.</span> inserts the decimal separator. Once a decimal point is present, subsequent digits go to the right of it.</p>
+
+    <h3>Negative numbers</h3>
+    <p>Press <span class="key-badge">+/-</span> at any point during or after entry to negate the current X value.</p>
+
+    <h3>Scientific notation (EEX)</h3>
+    <p>Press <span class="key-badge">E</span> to begin entering an exponent. After pressing E, the next digits are the power of 10. For example, to enter 1.5 × 10⁶:</p>
+    <pre>1 . 5 E 6</pre>
+    <p>To enter a negative exponent, press +/- <em>after</em> pressing E:</p>
+    <pre>6 . 6 E +/- 3 4       <span class="cmt">→ 6.6 × 10⁻³⁴  (approximate Planck constant)</span></pre>
+
+    <h3>Backspace</h3>
+    <p>During digit entry, <span class="key-badge">←</span> removes the last digit typed. If entry is complete (stack lift is enabled), <span class="key-badge">←</span> clears X to 0.</p>
+
+    <h3>Limits</h3>
+    <p>Stack32 uses 64-bit double-precision floating-point (IEEE 754), giving approximately 15–16 significant decimal digits and a range of roughly ±10<sup>308</sup>. Overflow produces <code>OVERFLOW</code>; underflow rounds to zero.</p>
+
+    <!-- ── Arithmetic ── -->
+    <h2 id="arithmetic">Arithmetic</h2>
+    <p>The four basic operations pop X and Y, apply <em>Y op X</em>, and push the result to X. The remaining stack drops: Z → Y, T → Z, and T replicates.</p>
+
+    <table class="doc-table">
+      <thead><tr><th>Key</th><th>Operation</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><span class="key-badge math">+</span></td><td>Y + X → X</td><td></td></tr>
+        <tr><td><span class="key-badge math">−</span></td><td>Y − X → X</td><td>Order: Y minus X, not X minus Y</td></tr>
+        <tr><td><span class="key-badge math">×</span></td><td>Y × X → X</td><td></td></tr>
+        <tr><td><span class="key-badge math">÷</span></td><td>Y ÷ X → X</td><td>Error if X = 0</td></tr>
+        <tr><td><span class="key-badge gold">f ÷</span></td><td>Y MOD X → X</td><td>Truncated-toward-zero remainder; sign follows dividend (Y)</td></tr>
+        <tr><td><span class="key-badge blue">g √x</span> → GCD</td><td>GCD(Y, X) → X</td><td>Greatest common divisor; Euclidean algorithm</td></tr>
+        <tr><td><span class="key-badge">1/x</span></td><td>1 ÷ X → X</td><td>Reciprocal; error if X = 0</td></tr>
+        <tr><td><span class="key-badge">+/-</span></td><td>−X → X</td><td>Change sign; works during entry and on completed values</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Percentage operations</h3>
+    <table class="doc-table">
+      <thead><tr><th>Key</th><th>Operation</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td><span class="key-badge blue">g COS</span> (%)</td><td>Y × (X ÷ 100) → X; Y unchanged</td><td>200 ENTER 15 % → 30</td></tr>
+        <tr><td><span class="key-badge blue">g TAN</span> (%CHG)</td><td>(X − Y) ÷ Y × 100 → X</td><td>200 ENTER 230 %CHG → 15</td></tr>
+      </tbody>
+    </table>
+
+    <!-- ── Scientific ── -->
+    <h2 id="scientific">Scientific Functions</h2>
+    <p>All single-operand scientific functions operate on X and replace it with the result. The stack does not lift; Y, Z, T are unaffected.</p>
+
+    <table class="doc-table">
+      <thead><tr><th>Key</th><th>Function</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td><span class="key-badge">√x</span></td><td>√X</td><td>Error if X &lt; 0</td></tr>
+        <tr><td><span class="key-badge gold">f √x</span> (x²)</td><td>X²</td><td></td></tr>
+        <tr><td><span class="key-badge">eˣ</span></td><td>e^X</td><td></td></tr>
+        <tr><td><span class="key-badge gold">f eˣ</span> (10ˣ)</td><td>10^X</td><td></td></tr>
+        <tr><td><span class="key-badge">ln</span></td><td>ln(X)</td><td>Natural log; error if X ≤ 0</td></tr>
+        <tr><td><span class="key-badge gold">f ln</span> (log)</td><td>log₁₀(X)</td><td>Common log; error if X ≤ 0</td></tr>
+        <tr><td><span class="key-badge blue">g ln</span> (log₂)</td><td>log₂(X)</td><td>Binary log; error if X ≤ 0</td></tr>
+        <tr><td><span class="key-badge">yˣ</span></td><td>Y^X → X</td><td>Two-operand; pops Y and X</td></tr>
+        <tr><td><span class="key-badge gold">f yˣ</span> (ˣ√y)</td><td>Y^(1/X) → X</td><td>X-th root of Y; pops both</td></tr>
+        <tr><td><span class="key-badge gold">f 1/x</span> (x!)</td><td>X!</td><td>Uses the gamma function, so X need not be an integer; error for negative integers</td></tr>
+        <tr><td><span class="key-badge blue">g SIN</span> (π)</td><td>Push π</td><td>Lifts stack; X = 3.14159265358979…</td></tr>
+        <tr><td><span class="key-badge blue">g √x</span> (MATH)</td><td>INT, FP, ABS, SIGN, RND, CEIL</td><td>For two operands use GCD, LCM, HYPOT or PARL (parallel resistance).</td></tr>
+      </tbody>
+    </table>
+
+    <h3 id="math">MATH panel</h3>
+    <p>Press <span class="key-badge blue">g √x</span>. The panel shows X and Y while you choose.</p>
+    <table class="doc-table">
+      <thead><tr><th>Key</th><th>Result</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>INT, FP</td><td>Whole part, decimal part</td><td>−3.7 gives −3 and −0.7</td></tr>
+        <tr><td>ABS, SIGN</td><td>Size without sign; −1, 0 or 1</td><td>−3.7 gives 3.7 and −1</td></tr>
+        <tr><td>RND, CEIL</td><td>RND rounds X to the digits shown. CEIL rounds up to a whole number.</td><td>CEIL of 3.2 gives 4</td></tr>
+        <tr><td>GCD, LCM</td><td>Greatest common divisor, least common multiple of Y and X</td><td>12 and 18 give 6 and 36</td></tr>
+        <tr><td>HYPOT</td><td>√(Y² + X²). Also <span class="key-badge blue">g ×</span></td><td>3 and 4 give 5</td></tr>
+        <tr><td>PARL</td><td>Y·X ÷ (Y + X), for parallel resistors. Also <span class="key-badge gold">f ×</span></td><td>100 and 100 give 50</td></tr>
+      </tbody>
+    </table>
+    <div class="shots">
+      <figure class="shot"><a href="assets/manual/math.jpg"><img src="assets/manual/math.jpg" alt="12 ENTER 18, ready for GCD or LCM." width="590" height="1279" loading="lazy"></a><figcaption>12 ENTER 18, ready for GCD or LCM.</figcaption></figure>
+    </div>
+
+    <h3>Powers and roots — worked example</h3>
+    <p>Compute the volume of a sphere with radius 5: V = (4/3)π r³</p>
+    <pre>5 ENTER 3 yˣ          <span class="cmt">→ X = 125     (r³)</span>
+g SIN                  <span class="cmt">→ stack lift; X = π</span>
+×                      <span class="cmt">→ X = 392.699 (π × r³)</span>
+4 ENTER 3 ÷            <span class="cmt">→ X = 1.33333</span>
+×                      <span class="cmt">→ X = 523.599 cm³</span></pre>
+
+    <!-- ── Trig ── -->
+    <h2 id="trig">Trigonometry &amp; Hyperbolic</h2>
+
+    <h3>Trig functions</h3>
+    <p>Tap the angle indicator to choose DEG, RAD or GRAD. Use f 6 or g 6 to convert a value in X.</p>
+    <table class="doc-table">
+      <thead><tr><th>Key</th><th>Primary</th><th><span class="key-badge gold">f</span>-shifted</th></tr></thead>
+      <tbody>
+        <tr><td>SIN</td><td>sin(X)</td><td>arcsin(X) in range [−90°, 90°]</td></tr>
+        <tr><td>COS</td><td>cos(X)</td><td>arccos(X) in range [0°, 180°]</td></tr>
+        <tr><td>TAN</td><td>tan(X)</td><td>arctan(X) in range (−90°, 90°)</td></tr>
+      </tbody>
+    </table>
+    <p>Inverse trig functions return their result in the current angle mode. For example, arcsin(0.5) returns 30 in DEG mode, 0.5236 in RAD mode.</p>
+
+    <div class="callout">
+      <strong>Angle mode matters:</strong> sin(90) = 1 only in DEG mode. In RAD mode, sin(90) ≈ 0.894. Always verify your angle mode before performing trig calculations.
+    </div>
+
+    <h3>Hyperbolic functions</h3>
+    <p>Press <strong>f R↓</strong> then SIN, COS or TAN. For inverse hyperbolic functions, press f again before the trig key.</p>
+
+    <h3>Coordinate conversions</h3>
+    <table class="doc-table">
+      <thead><tr><th>Key</th><th>Conversion</th><th>Stack usage</th></tr></thead>
+      <tbody>
+        <tr><td><span class="key-badge gold">f 4</span> (→θ,r)</td><td>Rectangular (x,y) → polar (r,θ)</td><td>Enter: Y = y, X = x. Result: Y = θ, X = r.</td></tr>
+        <tr><td><span class="key-badge blue">g 4</span> (→x,y)</td><td>Polar (r,θ) → rectangular (x,y)</td><td>Enter: Y = θ, X = r. Result: Y = y, X = x.</td></tr>
+      </tbody>
+    </table>
+
+    <!-- ── Statistics ── -->
+    <h2 id="statistics">Statistics</h2>
+    <p>Stack32 accumulates data in six internal sigma registers: n, Σx, Σx², Σy, Σy², Σxy. Each Σ+ takes a pair: x from the X register and y from the Y register.</p>
+
+    <h3>Accumulating data</h3>
+    <p>For one-variable data, enter each value and press <span class="key-badge">Σ+</span>. X then shows the count n, and the next number replaces it. For 2, 5, 8 and 11:</p>
+    <pre>2 Σ+  5 Σ+  8 Σ+  11 Σ+   <span class="cmt">→ n = 4, x̄ = 6.5</span></pre>
+    <p>Read x̄ and sₓ in STAT. Whatever is in Y is recorded as y and can be ignored.</p>
+    <p>For pairs, enter y, press ENTER, enter x and press Σ+. For the point x = 2, y = 5:</p>
+    <pre>5 ENTER 2 Σ+</pre>
+    <p>To remove a point, enter the same y and x again and press <span class="key-badge gold">f Σ+</span> (Σ−), or swipe left on it in the STAT list. Swipe right on the display to undo the last Σ+.</p>
+
+    <h3>Reading the results</h3>
+    <p>Press <span class="key-badge blue">g Σ+</span> (STAT). Tap a result to put it in X. The numbers follow the display format.</p>
+    <p><span class="key-badge blue">g yˣ</span> (x̄,ȳ) puts both means on the stack, and <span class="key-badge blue">g 1/x</span> (Sx,Sy) both sample standard deviations. The y value is in X and the x value in Y.</p>
+    <table class="doc-table">
+      <thead><tr><th>Result</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>n</td><td>Number of points</td></tr>
+        <tr><td>x̄, ȳ</td><td>Means</td></tr>
+        <tr><td>sₓ, sᵧ</td><td>Sample standard deviations, which divide by n − 1</td></tr>
+        <tr><td>m, b</td><td>Slope and intercept of the best-fit line y = m·x + b</td></tr>
+        <tr><td>r</td><td>Correlation, from −1 to 1. Values near ±1 mean the points lie close to a line.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Worked example: fitting a line</h3>
+    <p>A spring stretches 2.1, 3.9, 6.2, 7.8 and 10.1 mm under loads of 1 to 5 N. The load is x and the stretch is y, so y is entered first:</p>
+    <pre>2.1 ENTER 1 Σ+
+3.9 ENTER 2 Σ+
+6.2 ENTER 3 Σ+
+7.8 ENTER 4 Σ+
+10.1 ENTER 5 Σ+
+g Σ+               <span class="cmt">→ m = 1.99, b = 0.05, r = 0.998652</span></pre>
+    <p>The spring stretches 1.99 mm for each newton. To predict the stretch at 6 N, tap m, press <code>6 ×</code>, open STAT again, tap b and press <code>+</code>. The result is 11.99 mm. Recalled values keep their full precision.</p>
+    <p>Scroll down for the scatter plot with the fitted line and the list of points. You can also type points into the X and Y boxes at the top of the sheet. Leave Y blank for one-variable data.</p>
+    <div class="shots">
+      <figure class="shot"><a href="assets/manual/statistics.jpg"><img src="assets/manual/statistics.jpg" alt="Results for the spring data." width="590" height="1279" loading="lazy"></a><figcaption>Results for the spring data.</figcaption></figure>
+      <figure class="shot"><a href="assets/manual/statistics-plot.jpg"><img src="assets/manual/statistics-plot.jpg" alt="The points, the fitted line and the data list." width="590" height="1279" loading="lazy"></a><figcaption>The points, the fitted line and the data list.</figcaption></figure>
+    </div>
+
+    <h3>Probability</h3>
+    <p>Press <span class="key-badge blue">g eˣ</span> (PROB) for permutations and combinations. n is in Y and r is in X, so <code>5 ENTER 2</code> and nCr gives 10, the number of ways to choose 2 items from 5. nPr gives 20, because it counts each order separately. SEED sets the random seed from X. RAND gives a value from 0 up to but excluding 1.</p>
+    <div class="shots">
+      <figure class="shot"><a href="assets/manual/probability.jpg"><img src="assets/manual/probability.jpg" alt="5 ENTER 2, ready for nPr or nCr." width="590" height="1279" loading="lazy"></a><figcaption>5 ENTER 2, ready for nPr or nCr.</figcaption></figure>
+    </div>
+
+
+    <!-- ── Memory ── -->
+    <h2 id="memory">Memory Registers (A–Z)</h2>
+    <p>Stack32 provides 26 named registers, A through Z. Each register stores a single real number. Registers persist across sessions — values stored in a previous session are available when you reopen the app.</p>
+
+    <h3>Letter assignments</h3>
+    <p>Every key in the top five rows has a letter, except the gold shift key. When you press STO or RCL, the keypad transforms: each key with a letter shows it in amber. Tap the key to complete the operation.</p>
+    <table class="doc-table">
+      <thead><tr><th>Letters</th><th>Keys</th></tr></thead>
+      <tbody>
+        <tr><td>A, B, C, D, E, F</td><td>√x, eˣ, ln, yˣ, 1/x, Σ+ (row 1)</td></tr>
+        <tr><td>G, H, I, J, K, L</td><td>STO, RCL, R↓, SIN, COS, TAN (row 2)</td></tr>
+        <tr><td>M, N, O, P, Q</td><td>ENTER, x↔y, +/-, E, ← (row 3)</td></tr>
+        <tr><td>R, S, T, U, V</td><td>CONST, 7, 8, 9, ÷ (row 4)</td></tr>
+        <tr><td>W, X, Y, Z</td><td>4, 5, 6, × (row 5)</td></tr>
+      </tbody>
+    </table>
+
+    <h3>STO — store</h3>
+    <p>Press <span class="key-badge">STO</span>, then tap the key corresponding to the desired register. The current value of X is copied into that register. The stack is unaffected.</p>
+    <p><strong>Example</strong> — store π in register A:</p>
+    <pre>g SIN          <span class="cmt">→ pushes π onto stack</span>
+STO            <span class="cmt">→ keypad transforms to letter-pick mode</span>
+√x             <span class="cmt">→ key A — stores π in register A</span></pre>
+
+    <h3>RCL — recall</h3>
+    <p>Press <span class="key-badge">RCL</span>, then tap the register key. The register's value is pushed onto the stack (the stack lifts and the register value appears in X).</p>
+
+    <p>Keys outlined in teal already hold a value. A stored value keeps its unit when units mode is on.</p>
+
+    <h3>Register list and arithmetic</h3>
+    <p>Press <span class="key-badge">STO</span> or <span class="key-badge">RCL</span>, then <span class="key-badge">+</span> (MENU), to list all 26 registers with their values. Tap one to store or recall it. <span class="key-badge gold">f RCL</span> (REGS) opens the list for recalling directly.</p>
+    <p>The buttons at the top combine X with the register. STO and RCL on their own store and recall without arithmetic.</p>
+    <table class="doc-table">
+      <thead><tr><th>From</th><th>Example with A = 10 and X = 4</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>STO, ÷</td><td>A becomes A ÷ X</td><td>A = 2.5, X stays 4</td></tr>
+        <tr><td>RCL, ÷</td><td>X becomes X ÷ A</td><td>X = 0.4, A stays 10</td></tr>
+      </tbody>
+    </table>
+    <p>To keep a running total in A, choose STO and + after each new value.</p>
+
+    <h3>Stack view</h3>
+    <p>Press <span class="key-badge gold">f x↔y</span> (STACK) to see T, Z, Y, X and Last X together.</p>
+    <div class="shots">
+      <figure class="shot"><a href="assets/manual/letters.jpg"><img src="assets/manual/letters.jpg" alt="After STO, tap a letter." width="590" height="1279" loading="lazy"></a><figcaption>After STO, tap a letter.</figcaption></figure>
+      <figure class="shot"><a href="assets/manual/registers.jpg"><img src="assets/manual/registers.jpg" alt="STO, then MENU: all registers." width="590" height="1279" loading="lazy"></a><figcaption>STO, then MENU: all registers.</figcaption></figure>
+      <figure class="shot"><a href="assets/manual/stack.jpg"><img src="assets/manual/stack.jpg" alt="f x↔y after 1 ENTER 2 ENTER 3 ENTER 4." width="590" height="1279" loading="lazy"></a><figcaption>f x↔y after 1 ENTER 2 ENTER 3 ENTER 4.</figcaption></figure>
+    </div>
+
+    <h3 id="constants">Constants</h3>
+    <p>Press <span class="key-badge">CONST</span> to browse physical constants. Tap one to recall it to X. Tap + to add your own; they are listed under Mine. Touch and hold one of yours to edit or delete it.</p>
+    <p>The search box matches symbols and names. With units mode on, a constant whose unit is in the catalog arrives with it, so <em>c</em> is recalled as 299,792,458 m/s. Your own constants also appear in the equation editor, on the ƒ page of the keypad.</p>
+    <div class="shots">
+      <figure class="shot"><a href="assets/manual/constants.jpg"><img src="assets/manual/constants.jpg" alt="Tap a constant to put it in X." width="590" height="1279" loading="lazy"></a><figcaption>Tap a constant to put it in X.</figcaption></figure>
+      <figure class="shot"><a href="assets/manual/constant-new.jpg"><img src="assets/manual/constant-new.jpg" alt="A constant of your own, with an optional unit." width="590" height="1279" loading="lazy"></a><figcaption>A constant of your own, with an optional unit.</figcaption></figure>
+    </div>
+
+    <h3>Cancelling letter-pick mode</h3>
+    <p>Pressing any key without a letter (0–3, ., −, C or UNIT) while in letter-pick mode cancels the STO/RCL and processes that key normally.</p>
+
+    <!-- ── Units Mode ── -->
+    <h2 id="units">Units Mode</h2>
+    <p>A number in Stack32 can carry a unit. The calculator then does the unit work with the arithmetic: it converts mixed units, combines them when you multiply or divide, and refuses sums that make no physical sense.</p>
+
+    <h3>First calculation: weight of a 75 kg mass</h3>
+    <ol>
+      <li>Key in 75 and press <span class="key-badge">UNIT</span>. The picker opens. The first press also turns units mode on.</li>
+      <li>Tap <strong>kg</strong>, or type part of its name in the search box. The unit appears beside the number.</li>
+      <li>Key in 9.81. The 75 kg moves up to Y, so you do not need ENTER.</li>
+      <li>Press <span class="key-badge">UNIT</span> and choose <strong>m/s²</strong>.</li>
+      <li>Press <span class="key-badge">×</span>. The result is <strong>735.75 N</strong>. Stack32 recognised kg·m/s² as newtons.</li>
+    </ol>
+    <div class="shots">
+      <figure class="shot"><a href="assets/manual/unit-picker.jpg"><img src="assets/manual/unit-picker.jpg" alt="UNIT opens the picker for X." width="590" height="1279" loading="lazy"></a><figcaption>UNIT opens the picker for X.</figcaption></figure>
+      <figure class="shot"><a href="assets/manual/unit-force-before.jpg"><img src="assets/manual/unit-force-before.jpg" alt="75 kg in Y, 9.81 m/s² in X." width="590" height="1279" loading="lazy"></a><figcaption>75 kg in Y, 9.81 m/s² in X.</figcaption></figure>
+      <figure class="shot"><a href="assets/manual/unit-force.jpg"><img src="assets/manual/unit-force.jpg" alt="× gives 735.75 N." width="590" height="1279" loading="lazy"></a><figcaption>× gives 735.75 N.</figcaption></figure>
+    </div>
+
+    <h3>Turning units on and off</h3>
+    <ul>
+      <li><strong>On:</strong> press <span class="key-badge">UNIT</span>, or use Settings → Units.</li>
+      <li><strong>Off:</strong> hold <span class="key-badge">UNIT</span> for 0.6 s. All units are removed and the numbers stay as they are.</li>
+      <li><strong>Remove one unit:</strong> press <span class="key-badge">UNIT</span> and tap Clear. The number in X is unchanged.</li>
+    </ul>
+    <p>The unit is shown in a column beside its number. Settings → Units → Annunciator shows the unit of X in the top row instead, or UNIT when X has none.</p>
+
+    <h3>Finding a unit</h3>
+    <ul>
+      <li><strong>Search</strong> matches symbols, names and categories, in British or American spelling: <code>meter</code>, <code>metre</code>, <code>force</code>.</li>
+      <li><strong>All</strong> narrows the list to one category.</li>
+      <li><strong>The star</strong> turns on favorites editing. Tap units to add or remove them, then tap the checkmark. Favorites and recent units are listed first.</li>
+    </ul>
+
+    <h3 id="unit-convert">Converting</h3>
+    <p>Once X has a unit, there are three ways to convert it:</p>
+    <ul>
+      <li>Press <span class="key-badge blue">g UNIT</span> (TO), or tap the unit in the display. Only units of the same kind are listed, each with the converted value.</li>
+      <li>Press <span class="key-badge">UNIT</span> again. The full picker shows the converted value on every compatible unit.</li>
+      <li>Use the <a href="#conversions">conversion keys</a> 1, 2, 3 and −.</li>
+    </ul>
+    <p>The values on the buttons are rounded to fit. Tapping one converts at full precision.</p>
+    <div class="shots">
+      <figure class="shot"><a href="assets/manual/unit-convert.jpg"><img src="assets/manual/unit-convert.jpg" alt="TO lists 735.75 N in other force units." width="590" height="1279" loading="lazy"></a><figcaption>TO lists 735.75 N in other force units.</figcaption></figure>
+      <figure class="shot"><a href="assets/manual/unit-preview.jpg"><img src="assets/manual/unit-preview.jpg" alt="12 ft: every length shows its value." width="590" height="1279" loading="lazy"></a><figcaption>12 ft: every length shows its value.</figcaption></figure>
+    </div>
+
+    <div class="callout">
+      <strong>Changing a unit converts the value.</strong> With 12 ft in X, choosing <em>in</em> gives 144 in. If you picked the wrong unit and want 12 in, tap Clear first, or swipe right on the display to undo, then choose again.
+    </div>
+
+    <h3>What each operation does</h3>
+    <table class="doc-table">
+      <thead><tr><th>Operation</th><th>Rule</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>+ and −</td><td>Both numbers need the same kind of unit. Matching units are kept. Mixed units give an SI result.</td><td>5 km + 3 km = 8 km<br>6 ft + 4 in = 1.9304 m</td></tr>
+        <tr><td>× and ÷</td><td>Units are combined, and named where possible.</td><td>500 N ÷ 0.02 m² = 25 kPa<br>12 V ÷ 4 kΩ = 3 mA</td></tr>
+        <tr><td>× or ÷ by a plain number</td><td>The unit is kept.</td><td>5 m × 3 = 15 m</td></tr>
+        <tr><td>x² and yˣ</td><td>The unit is raised too. The power must be a plain whole number.</td><td>(3 m)² = 9 m²</td></tr>
+        <tr><td>√x</td><td>The unit must have a whole square root.</td><td>√(16 m²) = 4 m<br>√(16 m) is an error</td></tr>
+        <tr><td>SIN, COS, TAN</td><td>X must be a plain number or an angle. An angle unit overrides DEG, RAD or GRAD.</td><td>30° gives 0.5 in any mode</td></tr>
+        <tr><td>ln, log, eˣ, x!</td><td>X must be a plain number.</td><td>ln(5 m) is an error</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Worked examples</h3>
+    <p>In these key sequences, a unit in brackets means press UNIT and choose it, or press g UNIT where the line says TO.</p>
+    <pre><span class="cmt">Kinetic energy, ½·m·v², of 1500 kg at 100 km/h</span>
+1500 [kg]  100 [km/h]
+f √x               <span class="cmt">→ 10000 km²/h²   (v²)</span>
+×                  <span class="cmt">→ 1.1574 MJ</span>
+2 ÷                <span class="cmt">→ 0.5787 MJ</span>
+TO [kJ]            <span class="cmt">→ 578.7037 kJ</span></pre>
+    <pre><span class="cmt">Energy used by a 2 hp motor in 3 hours</span>
+2 [hp]  3 [hr]  ×  <span class="cmt">→ 16.1071 MJ</span>
+TO [kWh]           <span class="cmt">→ 4.4742 kWh</span></pre>
+    <pre><span class="cmt">6 ft 4 in, in feet</span>
+6 [ft]  4 [in]  +  <span class="cmt">→ 1.9304 m</span>
+TO [ft]            <span class="cmt">→ 6.3333 ft</span></pre>
+
+    <h3>When units do not match</h3>
+    <p>Adding 12 ft and 3 kg shows UNIT MISMATCH. The stack and all its units return to what they were before the key press, so nothing has to be entered again. Press any key to dismiss the message.</p>
+    <p>A plain number does not match a length either: 5 km + 3 is refused, because the 3 could be anything. Give it a unit first.</p>
+    <div class="shots">
+      <figure class="shot"><a href="assets/manual/unit-error.jpg"><img src="assets/manual/unit-error.jpg" alt="12 ft + 3 kg is refused." width="590" height="1279" loading="lazy"></a><figcaption>12 ft + 3 kg is refused.</figcaption></figure>
+    </div>
+
+    <h3 id="temperature">Temperatures</h3>
+    <p>°C and °F are readings on a scale, not amounts, so they follow stricter rules:</p>
+    <ul>
+      <li><strong>Converting</strong> works as usual: 20 °C is 68 °F.</li>
+      <li><strong>Warming or cooling</strong> by some degrees: give the change in K. 20 °C + 5 K = 298.15 K, and TO °C gives 25 °C.</li>
+      <li><strong>Adding two °C readings</strong> adds absolute temperatures, which is rarely what you want: 20 °C + 5 °C = 571.3 K.</li>
+      <li><strong>Multiplying or dividing</strong> is refused with <code>°C: USE ΔT UNIT</code>. Use K or °R.</li>
+    </ul>
+
+    <h3 id="compound">Compound units</h3>
+    <p>Units that are not in the list can be built from ones that are. To attach kg/(m·s²):</p>
+    <ol>
+      <li>Press <span class="key-badge">UNIT</span> and tap <strong>Compound unit</strong>.</li>
+      <li>Tap <strong>kg</strong>. It goes to the top half of the fraction, which is outlined.</li>
+      <li>Tap <strong>denom</strong>, then <strong>m</strong>, <strong>s</strong> and <strong>s</strong> again. Tapping a unit twice squares it.</li>
+      <li>Tap <strong>APPLY</strong>. If the combination has names, they are offered on the row below. Here, tapping Pa uses pascals instead.</li>
+    </ol>
+    <p>Compound units also work in TO. To convert a speed to ft/min, press <span class="key-badge blue">g UNIT</span>, tap Compound unit and build ft over min. APPLY becomes available once the unit fits the value.</p>
+    <div class="shots">
+      <figure class="shot"><a href="assets/manual/unit-compound.jpg"><img src="assets/manual/unit-compound.jpg" alt="Building kg/(m·s²). Its named equivalents are offered below." width="590" height="1279" loading="lazy"></a><figcaption>Building kg/(m·s²). Its named equivalents are offered below.</figcaption></figure>
+    </div>
+
+    <h3 id="own-units">Your own units</h3>
+    <p>Scroll to the end of the unit list and tap <strong>NEW</strong>. There are two kinds:</p>
+    <ul>
+      <li><strong>Scaled</strong> is a multiple of an existing unit. For a furlong, enter the symbol <code>furlong</code>, choose yd as the base unit and set the factor to 220.</li>
+      <li><strong>Compound</strong> is a short name for a combination of units.</li>
+    </ul>
+    <p>Your units appear in their category and under User. They work in calculations, in TO and on the conversion keys, but not inside a compound unit. Touch and hold one to edit or delete it.</p>
+    <div class="shots">
+      <figure class="shot"><a href="assets/manual/unit-new.jpg"><img src="assets/manual/unit-new.jpg" alt="Defining a scaled unit." width="590" height="1279" loading="lazy"></a><figcaption>Defining a scaled unit.</figcaption></figure>
+    </div>
+
+    <h3 id="unit-settings">Unit settings</h3>
+    <p>Open Settings → Units.</p>
+    <table class="doc-table">
+      <thead><tr><th>Setting</th><th>Effect</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>Strict addition</td><td>+ and − need the same unit, not just the same kind.</td><td>6 ft + 4 in shows in ≠ ft</td></tr>
+        <tr><td>Auto-scale results</td><td>SI results use a prefix that keeps the number between 1 and 1000 where possible.</td><td>25 kPa when on, 25,000 Pa when off</td></tr>
+        <tr><td>Preserve input units</td><td>× and ÷ keep your units when no catalog unit fits the result.</td><td>10 lb ÷ 2 s = 5 lb/s when on, 2.268 kg/s when off</td></tr>
+        <tr><td>BASE target</td><td>The system used by <span class="key-badge gold">f UNIT</span> (→BASE).</td><td>2 km becomes 2000 m in SI, 6561.68 ft in Imperial</td></tr>
+        <tr><td>Display</td><td>Column shows the unit beside the number. Annunciator shows it in the top row.</td><td></td></tr>
+      </tbody>
+    </table>
+    <div class="shots">
+      <figure class="shot"><a href="assets/manual/settings-units.jpg"><img src="assets/manual/settings-units.jpg" alt="Settings → Units." width="590" height="1279" loading="lazy"></a><figcaption>Settings → Units.</figcaption></figure>
+    </div>
+
+    <div class="callout info">
+      <strong>Equations use plain numbers.</strong> Evaluate, Solve, Integrate and function keys ignore units. Convert the inputs to one consistent system first, such as SI, and read the result in the same system.
+    </div>
+
+
+    <!-- ── Unit Catalog ── -->
+    <h2 id="unit-catalog">Unit Catalog</h2>
+    <p>Stack32 includes over 100 units across 21 physical categories. All SI base units are included, along with common imperial and US-customary units.</p>
+
+    <h3>Length</h3>
+    <table class="doc-table">
+      <thead><tr><th>Symbol</th><th>Name</th></tr></thead>
+      <tbody>
+        <tr><td>m</td><td>Metre</td></tr>
+        <tr><td>km</td><td>Kilometre</td></tr>
+        <tr><td>cm, mm, μm, nm</td><td>Centimetre through nanometre</td></tr>
+        <tr><td>in, ft, yd, mi</td><td>Inch, foot, yard, mile</td></tr>
+        <tr><td>nmi</td><td>Nautical mile</td></tr>
+        <tr><td>AU</td><td>Astronomical unit</td></tr>
+        <tr><td>ly</td><td>Light-year</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Area, Volume, Mass</h3>
+    <table class="doc-table">
+      <thead><tr><th>Category</th><th>Units</th></tr></thead>
+      <tbody>
+        <tr><td>Area</td><td>m², cm², km², ha (hectare), ac (acre), ft², in², mi²</td></tr>
+        <tr><td>Volume</td><td>m³, L, mL, cm³, ft³, in³, gal (US gallon), qt, fl oz</td></tr>
+        <tr><td>Mass</td><td>kg, g, mg, t (tonne), lb, oz, slug</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Mechanics</h3>
+    <table class="doc-table">
+      <thead><tr><th>Category</th><th>Units</th></tr></thead>
+      <tbody>
+        <tr><td>Time</td><td>s, ms, μs, ns, min, hr, day, yr</td></tr>
+        <tr><td>Velocity</td><td>m/s, km/h, mph, kn (knot), ft/s</td></tr>
+        <tr><td>Acceleration</td><td>m/s², ft/s²</td></tr>
+        <tr><td>Force</td><td>N, kN, MN, lbf, dyn</td></tr>
+        <tr><td>Energy / Torque</td><td>J, kJ, MJ, cal, kcal, eV, kWh, BTU, ft·lbf, N·m, kN·m, N·cm, lbf·in, lbf·ft</td></tr>
+        <tr><td>Power</td><td>W, kW, MW, hp, BTU/h</td></tr>
+        <tr><td>Pressure</td><td>Pa, kPa, MPa, bar, atm, psi, mmHg, inHg</td></tr>
+        <tr><td>Density</td><td>kg/m³, g/cm³, lb/ft³</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Thermal, Electrical, Other</h3>
+    <table class="doc-table">
+      <thead><tr><th>Category</th><th>Units</th></tr></thead>
+      <tbody>
+        <tr><td>Temperature</td><td>K (kelvin), °C, °F, °R (Rankine)</td></tr>
+        <tr><td>Frequency</td><td>Hz, kHz, MHz, GHz, rpm</td></tr>
+        <tr><td>Electric</td><td>V, mV, kV; A, mA, μA; Ω, kΩ, MΩ; F, μF, nF, pF; H, mH, μH; C (coulomb)</td></tr>
+        <tr><td>Angle</td><td>rad, ° (degree), grad</td></tr>
+        <tr><td>Angular velocity</td><td>rad/s, °/s, rev/s, rev/min</td></tr>
+        <tr><td>Flow rate</td><td>m³/s, m³/h, L/s, L/min, L/h, gal/min, ft³/min</td></tr>
+        <tr><td>Kinematic viscosity</td><td>m²/s, St (Stokes), cSt, ft²/s</td></tr>
+        <tr><td>Amount</td><td>mol, mmol, μmol, nmol, pmol, kmol, lbmol</td></tr>
+      </tbody>
+    </table>
+
+    <!-- ── Conversions ── -->
+    <h2 id="conversions">Dedicated Conversion Keys</h2>
+    <p>In addition to the unit picker, Stack32 provides dedicated one-touch conversion keys for the most common unit pairs. The keys 1, 2, 3 and − hold a unit pair each. If X has no unit, it is taken to be in the other unit of the pair. The result is tagged with its unit, which turns units mode on.</p>
+    <p>For example, <code>10</code> then <span class="key-badge gold">f 3</span> gives 25.4 cm, because a plain 10 is taken as inches. <span class="key-badge blue">g 3</span> changes it back.</p>
+    <p>Hold 1, 2, 3 or − to choose a different pair. Pick the f unit first, and the g unit is then limited to the same kind. The key labels change to match. The defaults are listed below.</p>
+    <div class="shots">
+      <figure class="shot"><a href="assets/manual/quick-convert.jpg"><img src="assets/manual/quick-convert.jpg" alt="10, then f 3: 25.4 cm." width="590" height="1279" loading="lazy"></a><figcaption>10, then f 3: 25.4 cm.</figcaption></figure>
+      <figure class="shot"><a href="assets/manual/quick-setup.jpg"><img src="assets/manual/quick-setup.jpg" alt="Hold one of the keys to change the pairs." width="590" height="1279" loading="lazy"></a><figcaption>Hold one of the keys to change the pairs.</figcaption></figure>
+    </div>
+
+    <table class="doc-table">
+      <thead><tr><th>Key</th><th>Conversion</th><th>Exact factor</th></tr></thead>
+      <tbody>
+        <tr><td><span class="key-badge gold">f 3</span> (→cm)</td><td>Inches → centimetres</td><td>× 2.54 (exact)</td></tr>
+        <tr><td><span class="key-badge blue">g 3</span> (→in)</td><td>Centimetres → inches</td><td>÷ 2.54</td></tr>
+        <tr><td><span class="key-badge gold">f 1</span> (→kg)</td><td>Pounds → kilograms</td><td>× 0.45359237</td></tr>
+        <tr><td><span class="key-badge blue">g 1</span> (→lb)</td><td>Kilograms → pounds</td><td>÷ 0.45359237</td></tr>
+        <tr><td><span class="key-badge gold">f 2</span> (→°C)</td><td>Fahrenheit → Celsius</td><td>(X − 32) × 5/9</td></tr>
+        <tr><td><span class="key-badge blue">g 2</span> (→°F)</td><td>Celsius → Fahrenheit</td><td>X × 9/5 + 32</td></tr>
+        <tr><td><span class="key-badge gold">f −</span> (→L)</td><td>US gallons → litres</td><td>× 3.785411784 (exact)</td></tr>
+        <tr><td><span class="key-badge blue">g −</span> (→gal)</td><td>Litres → US gallons</td><td>÷ 3.785411784</td></tr>
+        <tr><td><span class="key-badge gold">f 6</span> (→DEG)</td><td>Radians → degrees</td><td>× 180 ÷ π</td></tr>
+        <tr><td><span class="key-badge blue">g 6</span> (→RAD)</td><td>Degrees → radians</td><td>× π ÷ 180</td></tr>
+        <tr><td><span class="key-badge gold">f 5</span> (→HR)</td><td>H.MMSS → decimal hours</td><td>Splits MMSS, computes decimal</td></tr>
+        <tr><td><span class="key-badge blue">g 5</span> (→HMS)</td><td>Decimal hours → H.MMSS</td><td>Formats integer hours + minutes + seconds</td></tr>
+        <tr><td><span class="key-badge gold">f 4</span> (→θ,r)</td><td>Rectangular → polar</td><td>Y = y, X = x → Y = θ, X = r</td></tr>
+        <tr><td><span class="key-badge blue">g 4</span> (→x,y)</td><td>Polar → rectangular</td><td>Y = θ, X = r → Y = y, X = x</td></tr>
+      </tbody>
+    </table>
+
+    <h3>H.MMSS time format</h3>
+    <p>The HMS notation encodes hours, minutes, and seconds into a single number: hours in the integer part, minutes as the first two decimal digits, seconds as the next two. For example, 1 hour 30 minutes 45 seconds = <code>1.3045</code>. Use <span class="key-badge gold">f 5</span> (→HR) to convert to decimal hours (1.5125) and <span class="key-badge blue">g 5</span> (→HMS) to convert back.</p>
+
+    <h3 id="time">Time</h3>
+    <p>Press <span class="key-badge gold">f CONST</span> to open Time. The buttons show their result before you tap them.</p>
+    <p>For 1 hour 30 minutes plus 45 minutes, enter <code>1.30 ENTER 0.45</code> and tap Y + X. The result is 2:15:00.00. Tap → HR to get 2.25 hours. With ordinary + the answer would be 1.75, which is not a time. <span class="key-badge blue">g +</span> (HMS+) does the same without opening the sheet.</p>
+    <p><strong>Unix time</strong> shows X in UTC and local time. Now → X gives the current time. Enter a UTC date such as <code>2000-01-01 00:00:00</code> and tap Date → X to get seconds since January 1, 1970 UTC.</p>
+
+    <h3 id="complex">Complex numbers</h3>
+    <p>A complex number takes two registers: the real part in X and the imaginary part in Y. Enter the imaginary part first. For 3 + 4i, key in <code>4 ENTER 3</code> and press <span class="key-badge gold">f STO</span>.</p>
+    <p>With two numbers, the first is in Z and T. For (1 + 2i) × (3 + 4i):</p>
+    <pre>2 ENTER 1 ENTER    <span class="cmt">1 + 2i</span>
+4 ENTER 3          <span class="cmt">3 + 4i</span>
+f STO, tap ×       <span class="cmt">→ −5 + 10i</span></pre>
+    <p>The result goes back to X and Y. Blue buttons use both numbers. Grey buttons use the lower one. <strong>Polar</strong> shows magnitude and angle without changing the stack. Angles here are always in radians, whatever the angle mode.</p>
+    <div class="shots">
+      <figure class="shot"><a href="assets/manual/complex.jpg"><img src="assets/manual/complex.jpg" alt="1 + 2i above 3 + 4i." width="590" height="1279" loading="lazy"></a><figcaption>1 + 2i above 3 + 4i.</figcaption></figure>
+      <figure class="shot"><a href="assets/manual/time.jpg"><img src="assets/manual/time.jpg" alt="1:30 and 0:45, with each result shown in advance." width="590" height="1279" loading="lazy"></a><figcaption>1:30 and 0:45, with each result shown in advance.</figcaption></figure>
+    </div>
+
+
+    <!-- ── Fractions ── -->
+    <h2 id="fractions">Fractions</h2>
+    <p>Stack32 can display the X register as the nearest fraction, making it useful for workshop calculations, cooking, and anywhere fractional measurements are preferred.</p>
+
+    <h3>Enabling fraction display</h3>
+    <p>Press <span class="key-badge gold">f .</span> (FRAC) to toggle fraction display on or off. When on, the annunciator shows <code>FRAC</code> and X is displayed as a fraction, so 2.375 reads <code>2 3/8</code>. A number you are still typing stays decimal until you press ENTER or an operation.</p>
+    <div class="shots">
+      <figure class="shot"><a href="assets/manual/fraction.jpg"><img src="assets/manual/fraction.jpg" alt="2.375 as a fraction." width="590" height="1279" loading="lazy"></a><figcaption>2.375 as a fraction.</figcaption></figure>
+    </div>
+    <p>The fraction is the nearest rational approximation with denominator ≤ the configured maximum. Accuracy indicators appear: <code>▲</code> if the stored value is slightly above the fraction shown, <code>▼</code> if it is below.</p>
+
+    <h3>Setting the maximum denominator</h3>
+    <p>Tap the display format at the top right to set the maximum denominator from 2 to 4095. Reset restores 4095. For example, π is 3 16/113 with the full range and 3 1/7 with a maximum of 16.</p>
+
+    <h3>Fraction arithmetic</h3>
+    <p>Arithmetic in fraction mode works on the underlying decimal values — the fraction display is a view on top of the internal double-precision value, not a true fraction type. Results that are not exactly representable are approximated.</p>
+
+    <!-- ── Solver ── -->
+    <h2 id="solver">Equations</h2>
+    <p>Save a formula once and use it in three ways:</p>
+    <table class="doc-table">
+      <thead><tr><th>Mode</th><th>Key</th><th>Question it answers</th></tr></thead>
+      <tbody>
+        <tr><td>Evaluate</td><td><span class="key-badge blue">g 9</span></td><td>What is the result for these values?</td></tr>
+        <tr><td>Solve</td><td><span class="key-badge blue">g 7</span></td><td>Which value of one letter makes the equation true?</td></tr>
+        <tr><td>Integrate</td><td><span class="key-badge blue">g 8</span></td><td>What is the area under the formula between two limits?</td></tr>
+      </tbody>
+    </table>
+    <p>All three open the same sheet, and the switch near the top changes mode without losing your place.</p>
+
+    <h3 id="equation-library">Choosing an equation</h3>
+    <ul>
+      <li>Tap the equation's name to choose from your own list.</li>
+      <li>Tap the books icon for the built-in library. Tapping an equation there adds it to your list. The letters are explained under each formula.</li>
+      <li>Tap <strong>+</strong> to write a new one, or the pencil to change the current one.</li>
+      <li>Tap <strong>⋯</strong> to edit, duplicate, delete or <a href="#function-keys">assign to a key</a>.</li>
+    </ul>
+    <p>Each mode lists only equations that suit it. The ideal gas law, <code>P*V=N*R*T</code>, has no single result on the left, so it appears only in Solve. Ohm's law is left out of Integrate. If an equation seems to be missing, switch mode.</p>
+
+    <h3 id="library">Built-in library</h3>
+    <p>The library has 94 equations. Those that need particular units name them, such as V m/min. For the others, use one consistent set of units. Angles follow the angle mode.</p>
+    <table class="doc-table">
+      <thead><tr><th>Subject</th><th>Equations</th></tr></thead>
+      <tbody>
+        <tr><td>Geometry</td><td>Circle Area; Circle Area (diameter); Circumference; Arc Length; Ellipse Area; Triangle Area; Triangle Area (sides); Trapezoid Area; Pythagorean; Law of Cosines; Distance; Sphere Volume; Sphere Volume (diameter); Sphere Surface; Cylinder Volume; Cone Volume</td></tr>
+        <tr><td>Structures</td><td>Stress; Elongation; Inertia, Rectangle; Inertia, Circle; Inertia, Tube; Section Modulus, Rectangle; Bending Stress; Cantilever, End Load; Beam, Center Load; Beam, Even Load; Column Buckling; Shaft Shear Stress; Thin Wall Hoop Stress</td></tr>
+        <tr><td>Machines</td><td>Horsepower; Shaft Power, kW; Cutting Speed to rpm (mm); Cutting Speed to rpm (in); Bolt Torque; Spring Rate; Gear Speed; Slope % to Angle</td></tr>
+        <tr><td>Fluids</td><td>Reynolds Number; Pipe Flow Speed; Pipe Head Loss; Dynamic Pressure; Pressure at Depth; Pump Power; Outflow Speed</td></tr>
+        <tr><td>Mechanics</td><td>Newton's 2nd Law; Kinetic Energy; Potential Energy; Velocity (accel); Displacement; Centripetal Acceleration; Projectile Range</td></tr>
+        <tr><td>Electricity</td><td>Ohm's Law; Power (VI); Power (I²R); Three-phase Power; Parallel Resistors; Voltage Divider; LED Resistor; Charge; Time Constant; Cutoff Frequency, RC; Resonance, LC; Inductive Reactance; Capacitive Reactance; Decibels, Power; Decibels, Voltage; dBm to Watts</td></tr>
+        <tr><td>Waves</td><td>Wave Speed; Period; Pendulum Period</td></tr>
+        <tr><td>Thermodynamics</td><td>Ideal Gas Law; Heat to Warm; Wall Heat Flow; Radiated Heat; Carnot Efficiency %</td></tr>
+        <tr><td>Finance</td><td>Loan Payment, Monthly; Loan Total Interest; Future Value; Present Value; Monthly Savings; Growth Rate; Effective Rate, Monthly; Years to Double; Break-even Quantity</td></tr>
+        <tr><td>Everyday</td><td>Tip and Split; Fuel, L per 100 km; mpg to L per 100 km; Body Mass Index</td></tr>
+        <tr><td>Math</td><td>Quadratic; Quadratic Root +; Quadratic Root −; Linear; Log, Any Base; Z-score</td></tr>
+      </tbody>
+    </table>
+
+    <h3 id="equation-editor">Writing an equation</h3>
+    <p>To save the speed of a fall from height H, v = √(2·g·h):</p>
+    <ol>
+      <li>Tap <strong>+</strong>, then <code>V</code> and <code>=</code>.</li>
+      <li>Tap <strong>ƒ</strong>. The letters change to functions. Tap <strong>SQRT</strong>, which also opens the parenthesis.</li>
+      <li>Tap <code>2 * G * H</code>. You can leave the last parenthesis open.</li>
+      <li>Add a name and category if you like, and tap <strong>Save</strong> at the top. <strong>Cancel</strong> discards the changes. An equation without a name is listed by its formula.</li>
+    </ol>
+    <div class="shots">
+      <figure class="shot"><a href="assets/manual/editor.jpg"><img src="assets/manual/editor.jpg" alt="Writing V=SQRT(2*G*H)." width="590" height="1279" loading="lazy"></a><figcaption>Writing V=SQRT(2*G*H).</figcaption></figure>
+      <figure class="shot"><a href="assets/manual/editor-functions.jpg"><img src="assets/manual/editor-functions.jpg" alt="ƒ shows the functions. ABC returns to letters." width="590" height="1279" loading="lazy"></a><figcaption>ƒ shows the functions. ABC returns to letters.</figcaption></figure>
+      <figure class="shot"><a href="assets/manual/library.jpg"><img src="assets/manual/library.jpg" alt="The built-in library." width="590" height="1279" loading="lazy"></a><figcaption>The built-in library.</figcaption></figure>
+      <figure class="shot"><a href="assets/manual/library-finance.jpg"><img src="assets/manual/library-finance.jpg" alt="Each letter is explained under its formula." width="590" height="1279" loading="lazy"></a><figcaption>Each letter is explained under its formula.</figcaption></figure>
+    </div>
+
+    <table class="doc-table">
+      <thead><tr><th>Rule</th><th>Details</th></tr></thead>
+      <tbody>
+        <tr><td>Variables</td><td>Single letters, A to Z. Each is the memory register of the same name.</td></tr>
+        <tr><td>Multiplying</td><td><code>*</code>, or put things side by side: <code>2X</code>, <code>I*R</code>.</td></tr>
+        <tr><td>Powers</td><td><code>^</code>. It comes before a minus sign, so <code>-X^2</code> is −9 when X is 3.</td></tr>
+        <tr><td>EEX and E</td><td><strong>EEX</strong> enters a power of ten. <strong>E</strong> is an ordinary variable. Write eˣ as <code>EXP(X)</code>.</td></tr>
+        <tr><td>Trig</td><td>SIN, COS, TAN, ASIN, ACOS, ATAN. They follow DEG, RAD or GRAD.</td></tr>
+        <tr><td>Hyperbolic</td><td>SINH, COSH, TANH</td></tr>
+        <tr><td>Logs</td><td>LN is natural, LOG is base 10, EXP is eˣ</td></tr>
+        <tr><td>Others</td><td>SQRT, ABS, INT (whole part), FRAC (decimal part), <code>!</code> and π</td></tr>
+        <tr><td>Your constants</td><td>Listed above the functions on the ƒ page. Tapping one inserts its value.</td></tr>
+      </tbody>
+    </table>
+    <p>Tap in the formula or use ◀ ▶ to move the cursor. Touch and hold it to copy or paste. <strong>Use for</strong> chooses the modes that list the equation.</p>
+
+    <h3 id="equation-values">Entering values</h3>
+    <ul>
+      <li>The outlined box is the one you are typing in. The first digit replaces its value. +/- changes the sign of what is there.</li>
+      <li><strong>NEXT</strong> moves to the following box. You can also tap a box.</li>
+      <li><strong>← X</strong> copies the number from X.</li>
+      <li>Boxes start with the values in the registers. What you type is stored there when you run the calculation.</li>
+    </ul>
+    <p>Results go to X, so you can close the sheet and carry on calculating. <strong>History</strong> lists the last 20 results of each mode. Tap one to put it back in X.</p>
+
+    <!-- ── Evaluate ── -->
+    <h2 id="evaluate">Evaluate</h2>
+    <p>Works out a formula from the values you give it.</p>
+    <h3>Worked example: potential energy</h3>
+    <ol>
+      <li>Save <code>E=M*G*H</code>, then open it with <span class="key-badge blue">g 9</span>.</li>
+      <li>Enter 9.81 for G, 3 for H and 2 for M. Boxes are in alphabetical order.</li>
+      <li>Tap <strong>EVALUATE</strong>. E is 58.86.</li>
+    </ol>
+    <p>The result is in X and in register E.</p>
+    <div class="shots">
+      <figure class="shot"><a href="assets/manual/evaluate-start.jpg"><img src="assets/manual/evaluate-start.jpg" alt="Values entered." width="590" height="1279" loading="lazy"></a><figcaption>Values entered.</figcaption></figure>
+      <figure class="shot"><a href="assets/manual/evaluate.jpg"><img src="assets/manual/evaluate.jpg" alt="E = 58.86, also in X." width="590" height="1279" loading="lazy"></a><figcaption>E = 58.86, also in X.</figcaption></figure>
+    </div>
+
+    <p>A formula without an equals sign, such as <code>SIN(X)</code>, works too. Its result goes only to X.</p>
+
+    <!-- ── Solve ── -->
+    <h2 id="solve">Solve</h2>
+    <p>Finds the value of one letter that makes both sides equal. There is no need to rearrange the equation, and the unknown can appear more than once.</p>
+    <h3>Worked example: how long does it fall?</h3>
+    <p>A ball is thrown down at 5 m/s from 20 m. When does it land? The time T appears twice in <code>S=U*T+0.5*A*T^2</code>.</p>
+    <ol>
+      <li>Press <span class="key-badge blue">g 7</span> and choose the equation.</li>
+      <li>Next to <strong>Solve for</strong>, tap <strong>T</strong>.</li>
+      <li>Enter A = 9.81, S = 20 and U = 5. Set Guess to 1.</li>
+      <li>Tap <strong>SOLVE</strong>. T is 1.5729 seconds. It goes to X and register T.</li>
+    </ol>
+    <div class="shots">
+      <figure class="shot"><a href="assets/manual/solve-start.jpg"><img src="assets/manual/solve-start.jpg" alt="T is the unknown." width="590" height="1279" loading="lazy"></a><figcaption>T is the unknown.</figcaption></figure>
+      <figure class="shot"><a href="assets/manual/solve.jpg"><img src="assets/manual/solve.jpg" alt="T = 1.5729 s." width="590" height="1279" loading="lazy"></a><figcaption>T = 1.5729 s.</figcaption></figure>
+      <figure class="shot"><a href="assets/manual/solve-graph.jpg"><img src="assets/manual/solve-graph.jpg" alt="Graph marks the root." width="590" height="1279" loading="lazy"></a><figcaption>Graph marks the root.</figcaption></figure>
+    </div>
+
+    <h3>Choosing a guess</h3>
+    <p>The guess is where the search starts. It matters when there is more than one answer, because Solve looks for the nearest one first. In the example, a guess of −3 finds the other root, −2.5923, which is correct algebra but not a time after the throw.</p>
+    <p>The guess starts as the value in the unknown's register, so solving again begins from the last answer.</p>
+
+    <h3 id="all-roots">Finding every root</h3>
+    <p>Tap <strong>All roots</strong>, set From and To, and tap <strong>FIND ROOTS</strong>. The range starts at 10 either side of the register's value. Tap a root to put it in X and its register. Two roots very close together, or outside the range, can be missed.</p>
+    <div class="shots">
+      <figure class="shot"><a href="assets/manual/solve-roots.jpg"><img src="assets/manual/solve-roots.jpg" alt="Both roots between −9 and 11." width="590" height="1279" loading="lazy"></a><figcaption>Both roots between −9 and 11.</figcaption></figure>
+    </div>
+
+    <h3>Worked example: loan rate</h3>
+    <p>What monthly rate turns a 20,000 loan into 24 payments of 941.47? This cannot be rearranged for the rate I.</p>
+    <pre>P=A*I*(1+I)^N/((1+I)^N-1)
+A = 20000   N = 24   P = 941.47   Guess 0.05
+Solve for I   <span class="cmt">→ 0.0100, or 1% a month</span></pre>
+    <p>An equation can have several solutions, and Solve returns one near the guess. Start with a realistic value, and check that the answer makes sense.</p>
+
+    <h3>If there is no answer</h3>
+    <table class="doc-table">
+      <thead><tr><th>Message</th><th>What it means</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td>NO SOLUTION</td><td>The two sides were never equal where Solve looked. Check the values, tap Graph, or try another guess.</td><td>X^2+1=0</td></tr>
+        <tr><td>SIGN REVERSAL</td><td>The curve jumps from one side of zero to the other without touching it.</td><td>1/(X-2)=0</td></tr>
+      </tbody>
+    </table>
+
+    <!-- ── Function keys ── -->
+    <h2 id="function-keys">Function Keys</h2>
+    <p>A formula you use often can have its own key. It then works like a built-in function: put the inputs on the stack and press it. There are 14 positions, on STO, RCL, +/-, E, CONST, 7, 8, 9, ÷, the decimal point and C.</p>
+    <p>A shaded label is a function you can change. A plain label is built in.</p>
+    <h3>The functions already there</h3>
+    <p>Seven positions start with a function from the <a href="#equation-library">built-in library</a>. Hold the key to change or remove it.</p>
+    <table class="doc-table">
+      <thead><tr><th>Key</th><th>Enter</th><th>Result</th><th>Example</th></tr></thead>
+      <tbody>
+        <tr><td><span class="key-badge gold">f 7</span> (CIRC)</td><td>Diameter</td><td>Circle area</td><td>2 gives 3.1416</td></tr>
+        <tr><td><span class="key-badge gold">f 8</span> (SPHERE)</td><td>Diameter</td><td>Sphere volume</td><td>2 gives 4.1888</td></tr>
+        <tr><td><span class="key-badge gold">f 9</span> (CYL)</td><td>Diameter, height</td><td>Cylinder volume</td><td>4 ENTER 10 gives 125.6637</td></tr>
+        <tr><td><span class="key-badge gold">f +/-</span> (PMT)</td><td>Loan, yearly rate in %, years</td><td>Monthly payment</td><td>200000 ENTER 6 ENTER 30 gives 1,199.1011</td></tr>
+        <tr><td><span class="key-badge blue">g +/-</span> (FV)</td><td>Amount, yearly rate in %, years</td><td>Value with yearly growth</td><td>1000 ENTER 5 ENTER 10 gives 1,628.8946</td></tr>
+        <tr><td><span class="key-badge blue">g CONST</span> (dB)</td><td>Power ratio</td><td>Decibels</td><td>100 gives 20</td></tr>
+        <tr><td><span class="key-badge blue">g ÷</span> (VDIV)</td><td>Input voltage, top resistor, bottom resistor</td><td>Voltage divider output</td><td>12 ENTER 10 ENTER 5 gives 4</td></tr>
+      </tbody>
+    </table>
+    <h3>Adding one from the library</h3>
+    <p>Hold a key with an empty position, tap <strong>Library…</strong>, and choose a subject and an equation. The label, the inputs and their order are filled in. Tap <strong>Save</strong>.</p>
+    <h3>Writing a new one</h3>
+    <p>Hold the key, tap <strong>New Equation…</strong>, type the formula and tap <strong>Save</strong>. It is then on that key. Change the label or the inputs if you like, and tap <strong>Done</strong>.</p>
+    <h3>Worked example: potential energy on g STO</h3>
+    <ol>
+      <li>Store 9.81 in G: <code>9.81 STO</code>, then the G key.</li>
+      <li>Hold <strong>STO</strong> until the Function Key sheet opens. Under Equation, choose <code>E=M*G*H</code>.</li>
+      <li>Type a label of up to six characters, such as PE.</li>
+      <li>Set <strong>G</strong> to <strong>Stored</strong>, because it does not change. M and H stay on <strong>Stack</strong>.</li>
+      <li>The last line shows the keys to press: <code>M ENTER H ↱ STO</code>. Tap <strong>Save</strong>.</li>
+    </ol>
+    <p>PE now appears on the lower edge of STO. For 2 kg at 3 m:</p>
+    <pre>2 ENTER 3 g STO    <span class="cmt">→ 58.8600</span></pre>
+    <div class="shots">
+      <figure class="shot"><a href="assets/manual/function-setup.jpg"><img src="assets/manual/function-setup.jpg" alt="M and H from the stack, G from its register." width="590" height="1279" loading="lazy"></a><figcaption>M and H from the stack, G from its register.</figcaption></figure>
+      <figure class="shot"><a href="assets/manual/function-key.jpg"><img src="assets/manual/function-key.jpg" alt="PE is on STO. The result is in X." width="590" height="1279" loading="lazy"></a><figcaption>PE is on STO. The result is in X.</figcaption></figure>
+    </div>
+
+    <h3>Stack or Stored?</h3>
+    <ul>
+      <li><strong>Stack</strong> suits values that change each time. The sheet shows which level each one is read from. The last input is in X. Drag the handles to match the order you like to type. Up to four inputs can come from the stack.</li>
+      <li><strong>Stored</strong> suits values that rarely change. The key reads the letter's register each time, so storing a new value updates every key that uses it.</li>
+    </ul>
+    <h3>Good to know</h3>
+    <ul>
+      <li>The inputs are used up, as with a built-in key. LASTx returns the last one, and swiping right on the display undoes the step. No register is changed.</li>
+      <li>Units are ignored and the result has none.</li>
+      <li>Any equation that works in Evaluate can go on a key. You can also start from the equation's ⋯ menu with <strong>Assign to Key</strong>.</li>
+      <li>If you change the equation's variables, the key shows KEY INPUTS until you hold it and tap <strong>Update Inputs</strong> and Save.</li>
+      <li>To remove a function, hold the key and tap <strong>Clear Key</strong>. Deleting the equation also clears it.</li>
+    </ul>
+
+    <!-- ── Integration ── -->
+    <h2 id="integrate">Integrate</h2>
+    <p>Finds the area under a formula between two limits. In practice that means a total: distance from speed, energy from power, or charge from current.</p>
+    <h3>Worked example: distance from speed</h3>
+    <p>An object starts at 5 m/s and accelerates at 9.81 m/s². How far does it go in 3 seconds? Its speed is <code>V=U+A*T</code>, and distance is the area under speed.</p>
+    <ol>
+      <li>Key in the limits first if you like: <code>0 ENTER 3</code>. They are filled in for you.</li>
+      <li>Press <span class="key-badge blue">g 8</span> and choose the equation.</li>
+      <li>Next to <strong>Over</strong>, tap <strong>T</strong>. This is the quantity that runs from the lower to the upper limit.</li>
+      <li>Check Lower = 0 and Upper = 3, then enter A = 9.81 and U = 5.</li>
+      <li>Tap <strong>INTEGRATE</strong>. The distance is 59.145 m, in X.</li>
+    </ol>
+    <div class="shots">
+      <figure class="shot"><a href="assets/manual/integrate-start.jpg"><img src="assets/manual/integrate-start.jpg" alt="Over T, from 0 to 3." width="590" height="1279" loading="lazy"></a><figcaption>Over T, from 0 to 3.</figcaption></figure>
+      <figure class="shot"><a href="assets/manual/integrate.jpg"><img src="assets/manual/integrate.jpg" alt="∫ = 59.145." width="590" height="1279" loading="lazy"></a><figcaption>∫ = 59.145.</figcaption></figure>
+      <figure class="shot"><a href="assets/manual/integrate-graph.jpg"><img src="assets/manual/integrate-graph.jpg" alt="The shaded area is the answer." width="590" height="1279" loading="lazy"></a><figcaption>The shaded area is the answer.</figcaption></figure>
+    </div>
+
+    <div class="callout">
+      <strong>Check the letter next to Over.</strong> Stack32 starts with X if the formula has one, otherwise the first letter. In this example that is A, and integrating over A answers a different question.
+    </div>
+
+    <h3>More examples</h3>
+    <table class="doc-table">
+      <thead><tr><th>Formula</th><th>Limits</th><th>Result</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td>SIN(X)</td><td>0 to π, in RAD</td><td>2</td><td>Use the π key for the limit</td></tr>
+        <tr><td>SIN(X)</td><td>0 to 180, in DEG</td><td>114.5916</td><td>Same shape, but the width is in degrees</td></tr>
+        <tr><td>EXP(-X^2/2)/SQRT(2*PI)</td><td>−1 to 1</td><td>0.6827</td><td>Share of a normal distribution within 1σ</td></tr>
+        <tr><td>1/SQRT(X)</td><td>0 to 1</td><td>2</td><td>Infinite at 0, but the area is finite</td></tr>
+      </tbody>
+    </table>
+    <p>Use <strong>RAD</strong> when you integrate trig functions, unless you do want degrees along the axis.</p>
+    <ul>
+      <li>Area below the axis counts as negative.</li>
+      <li>Swapping the limits changes the sign.</li>
+      <li>The result is not stored in a register. Press STO to keep it.</li>
+    </ul>
+
+    <h3>Accuracy</h3>
+    <p>Tap the digits button to change accuracy from 3 to 8 digits. Six suits most work. Lower it if a difficult formula shows NO INTEGRAL.</p>
+    <p>NO INTEGRAL means the area is infinite or the accuracy could not be reached. The area of <code>1/X</code> from 0 to 1 is infinite, for example. A peak much narrower than a thousandth of the range can be missed, so keep the limits close to the part that matters. The method is adaptive Gauss–Kronrod quadrature.</p>
+
+    <!-- ── Graphing ── -->
+    <h2 id="graphing">Graphs</h2>
+    <p>Tap <strong>Graph</strong> in Solve or Integrate to show the plot in place of the keypad. Tap it again to bring the keypad back.</p>
+    <table class="doc-table">
+      <thead><tr><th>Mode</th><th>What is drawn</th><th>What to look for</th></tr></thead>
+      <tbody>
+        <tr><td>Solve</td><td>Left side minus right side</td><td>Where the curve crosses zero is a root. A red dot marks the last one found.</td></tr>
+        <tr><td>Integrate</td><td>The formula itself</td><td>The shaded part is the integral. The lower limit is orange and the upper limit is mint.</td></tr>
+      </tbody>
+    </table>
+    <h3>Moving around</h3>
+    <ul>
+      <li><strong>Pinch</strong> to zoom the horizontal axis. The vertical axis fits itself to the curve.</li>
+      <li><strong>Drag</strong> left or right to move along it.</li>
+      <li>Tap <strong>Min</strong> or <strong>Max</strong> to type a range. <strong>Reset</strong> restores the original one.</li>
+    </ul>
+    <p>In Solve, a graph is the quickest way to choose a guess: read roughly where the curve crosses zero, enter that as the guess and solve.</p>
+    <p>The curve breaks at jumps and at asymptotes such as tan x at 90°. Near an asymptote the vertical scale follows the rest of the curve.</p>
+
+
+    <!-- ── Base and Bitwise ── -->
+    <h2 id="base">Base Conversion &amp; Bitwise Operations</h2>
+
+    <p>Press <strong>f +</strong> to preview X in DEC, HEX, BIN and OCT. Tap a base to select it. HEX adds A–F keys.</p>
+    <p>Expand <strong>Bit operations</strong> for integer operations. AND, OR and XOR use Y and X. NOT complements X. SHL and SHR shift X one bit left or right. The bitwise keys round inputs to signed 64-bit integers.</p>
+    <p>For example, enter <code>171 ENTER 15</code>, press <strong>f +</strong>, expand Bit operations and tap AND to get 11.</p>
+    <div class="shots">
+      <figure class="shot"><a href="assets/manual/base.jpg"><img src="assets/manual/base.jpg" alt="15 in every base, with the bit operations open." width="590" height="1279" loading="lazy"></a><figcaption>15 in every base, with the bit operations open.</figcaption></figure>
+    </div>
+
+    <!-- ── Clipboard ── -->
+    <h2 id="clipboard">Clipboard</h2>
+    <p>Stack32 can exchange numbers with other iOS apps via the system clipboard.</p>
+
+    <h3>Copy (<span class="key-badge gold">f 0</span>)</h3>
+    <p>Copies X in the current display format (e.g., FIX 4 copies 4 decimal places). Copied text has no separators between thousands. Use <code>ALL</code> to copy up to 12 significant digits. The display shows <code>COPIED</code> until the next key.</p>
+
+    <h3>Paste (<span class="key-badge blue">g 0</span>)</h3>
+    <p>Reads the clipboard and pushes the parsed number onto the stack. Stack32 handles both period (<code>.</code>) and comma (<code>,</code>) decimal separators automatically. This correctly handles European formats such as <code>1.234,56</code> (= 1234.56) as well as US format <code>1,234.56</code>. A single comma with no period is read as a decimal, so <code>1,234</code> becomes 1.234.</p>
+    <p>If the clipboard has no text the display shows <code>NO TEXT</code>. If the text is not a number it shows <code>INVALID</code>. The stack is unchanged.</p>
+
+    <!-- ── Display Modes ── -->
+    <h2 id="display-modes">Display Modes</h2>
+    <p>Tap the format indicator at the top right of the display. Select FIX, SCI, ENG or ALL. Use the stepper to choose 0–9 digits. FIX switches to scientific notation when a number is too large or too small to show.</p>
+    <p>The same menu has the <a href="#themes">screen themes</a>, <strong>Frame</strong>, <strong>Show Y register</strong>, <strong>Left-justify</strong> and <strong>Fractions</strong>. Show Y register and Left-justify are also in settings.</p>
+
+    <table class="doc-table">
+      <thead><tr><th>Mode</th><th>Key</th><th>Description</th><th>Example (1234.5678)</th></tr></thead>
+      <tbody>
+        <tr><td>ALL</td><td>—</td><td>Up to 12 significant digits, without trailing zeros</td><td>1,234.5678</td></tr>
+        <tr><td>FIX n</td><td>Display → FIX</td><td>Fixed-point: exactly n decimal places</td><td>FIX 2: 1,234.57</td></tr>
+        <tr><td>SCI n</td><td>Display → SCI</td><td>Scientific notation with n digits after decimal</td><td>SCI 3: 1.235E3</td></tr>
+        <tr><td>ENG n</td><td>Display → ENG</td><td>Engineering notation: exponent in multiples of 3</td><td>ENG 3: 1.235E3</td></tr>
+      </tbody>
+    </table>
+
+    <p>The display mode affects how numbers are shown but does not affect internal precision. All calculations are performed in full double precision (≈ 15 significant digits) regardless of display mode.</p>
+
+    <h3>SHOW — temporary full view</h3>
+    <p>Tap <strong>g ENTER</strong> to see X with up to 15 digits. The display has room for 13, fewer with an exponent, and a longer number ends in <code>…</code>. Units are hidden to make space. Tap any key to go back to the normal format. That key does nothing else.</p>
+
+    <!-- ── Settings ── -->
+    <h2 id="settings">Settings</h2>
+    <p>Tap the gear at the top left of the display, or swipe right from the left edge.</p>
+    <div class="shots">
+      <figure class="shot"><a href="assets/manual/settings.jpg"><img src="assets/manual/settings.jpg" alt="Settings opens from the gear." width="590" height="1279" loading="lazy"></a><figcaption>Settings opens from the gear.</figcaption></figure>
+    </div>
+
+    <h3>Angle mode</h3>
+    <ul>
+      <li><strong>Degrees</strong> (default) — 360° in a full circle.</li>
+      <li><strong>Radians</strong> — 2π in a full circle. Used in most mathematical and scientific contexts.</li>
+      <li><strong>Gradians</strong> — 400 grad in a full circle. Used in some surveying applications.</li>
+    </ul>
+
+    <h3>Show Y register</h3>
+    <p>When enabled, the display shows both Y (dimmer, above) and X (bright, below) simultaneously.</p>
+
+    <h3>Left-justify and comma decimal</h3>
+    <p>Left-justify aligns numbers to the left of the display. Comma decimal uses a comma for the decimal and periods between thousands.</p>
+
+    <h3>Units</h3>
+    <p>Open Units for the unit options. They are explained under <a href="#unit-settings">Unit settings</a>.</p>
+
+    <h3>Haptic feedback</h3>
+    <p>Enable or disable haptic feedback on key presses. When enabled, choose intensity: Light, Medium, or Heavy. Long-press actions always use heavy haptics regardless of this setting.</p>
+
+
+    <!-- ── Errors ── -->
+    <h2 id="errors">Error Reference</h2>
+    <p>When an error occurs, a red message replaces the number in the display. The stack is automatically restored to its pre-error state. Press any key to dismiss the message. A digit also starts the next number; other keys do nothing else.</p>
+
+    <table class="doc-table">
+      <thead><tr><th>Message</th><th>Cause</th></tr></thead>
+      <tbody>
+        <tr><td>DIVIDE BY 0</td><td>Division by zero (÷, 1/x, MOD, %CHG)</td></tr>
+        <tr><td>OVERFLOW</td><td>Result too large to represent (above about 10³⁰⁸)</td></tr>
+        <tr><td>√x DOMAIN</td><td>Square root of a negative number</td></tr>
+        <tr><td>LN DOMAIN, LOG DOMAIN</td><td>Logarithm of zero or a negative number</td></tr>
+        <tr><td>ASIN DOMAIN, ACOS DOMAIN</td><td>Inverse sine or cosine of a value outside [−1, 1]</td></tr>
+        <tr><td>TAN UNDEFINED</td><td>Tangent at 90°, 270° and so on</td></tr>
+        <tr><td>ACOSH DOMAIN, ATANH DOMAIN</td><td>Inverse cosh of X &lt; 1, or inverse tanh of |X| ≥ 1</td></tr>
+        <tr><td>FACT DOMAIN</td><td>Factorial of a negative integer</td></tr>
+        <tr><td>nPr DOMAIN, nCr DOMAIN</td><td>n and r must be integers with 0 ≤ r ≤ n</td></tr>
+        <tr><td>DOMAIN ERROR</td><td>Power or root with no real result</td></tr>
+        <tr><td>NO DATA</td><td>Σ− for a point that is not in the data</td></tr>
+        <tr><td>UNIT MISMATCH</td><td>Operands or conversion with incompatible dimensions</td></tr>
+        <tr><td>UNIT ERROR</td><td>Function needs a plain number, or the root of a unit is not a whole power</td></tr>
+        <tr><td>°C: USE ΔT UNIT</td><td>°C and °F cannot be multiplied, divided or raised to a power; use K or °R</td></tr>
+        <tr><td>ft ≠ m</td><td>Different units with Strict addition on</td></tr>
+        <tr><td>NO SOLUTION</td><td>Solver found no root</td></tr>
+        <tr><td>SIGN REVERSAL</td><td>Solver found a jump or pole instead of a root</td></tr>
+        <tr><td>NO INTEGRAL</td><td>Integral did not converge</td></tr>
+        <tr><td>PARSE: …</td><td>Equation contains a syntax error</td></tr>
+        <tr><td>UNDEF: …</td><td>A variable in the equation has no value</td></tr>
+        <tr><td>KEY INPUTS</td><td>The variables of a function key's equation were changed; hold the key to update it</td></tr>
+        <tr><td>NO TEXT, INVALID</td><td>Nothing usable on the clipboard</td></tr>
+      </tbody>
+    </table>
+
+    <!-- ── Tips ── -->
+    <h2 id="tips">Tips &amp; Techniques</h2>
+
+    <h3>Entering a constant repeatedly</h3>
+    <p>Enter the constant and press ENTER three times to fill the stack. Type a number over X, then press an operator repeatedly. T refills the stack each time. For 5% growth on 100:</p>
+    <pre>1.05 ENTER ENTER ENTER 100
+×    <span class="cmt">→ 105</span>
+×    <span class="cmt">→ 110.25</span>
+×    <span class="cmt">→ 115.7625</span></pre>
+
+    <h3>Squaring a number without x²</h3>
+    <p>Press ENTER to duplicate X into Y, then press ×. This works on any value already on the stack from a previous operation.</p>
+
+    <h3>Swapping before subtraction or division</h3>
+    <p>If you have operands in the wrong order, press <span class="key-badge">x↔y</span> before pressing − or ÷ to swap them without re-entering either value.</p>
+
+    <h3>Correcting a mistake</h3>
+    <p>If you pressed the wrong operation, swipe right on the display to undo it. Or press <span class="key-badge gold">f ENTER</span> (Last X) to recover the value of X before the operation, then use x↔y or R↓ to rearrange and try again.</p>
+
+    <h3>Computing multiple expressions with shared sub-results</h3>
+    <p>Compute the shared sub-result first and store it in a register (STO A). Then evaluate each expression using RCL A wherever the sub-result is needed.</p>
+
+    <h3>Reading hex results on a small screen</h3>
+    <p>Press <strong>f +</strong> to read the HEX row without changing the current base.</p>
+
+    <!-- ── Key Reference ── -->
+    <h2 id="key-reference">Complete Key Reference</h2>
+    <p>All keys with primary, gold-shift, and blue-shift functions. Positions marked with — are empty and, except on the shift keys, can hold a <a href="#function-keys">function</a>. Those marked * hold one you can change.</p>
+
+    <table class="doc-table">
+      <thead>
+        <tr>
+          <th>Key</th>
+          <th>Primary</th>
+          <th><span class="key-badge gold">f</span></th>
+          <th><span class="key-badge blue">g</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>√x</td><td>Square root of X</td><td>x²</td><td>MATH</td></tr>
+        <tr><td>eˣ</td><td>e^X</td><td>10ˣ</td><td>PROB</td></tr>
+        <tr><td>ln</td><td>Natural log</td><td>log</td><td>log₂</td></tr>
+        <tr><td>yˣ</td><td>Y to the X</td><td>ˣ√y</td><td>x̄,ȳ</td></tr>
+        <tr><td>1/x</td><td>Reciprocal</td><td>x!</td><td>Sx,Sy</td></tr>
+        <tr><td>Σ+</td><td>Accumulate data</td><td>Σ−</td><td>STAT</td></tr>
+        <tr><td>STO</td><td>Store to register A–Z</td><td>CPLX</td><td>—</td></tr>
+        <tr><td>RCL</td><td>Recall from register</td><td>REGS</td><td>—</td></tr>
+        <tr><td>R↓</td><td>Roll stack down</td><td>HYP</td><td>R↑</td></tr>
+        <tr><td>SIN</td><td>sin(X)</td><td>ASIN</td><td>π</td></tr>
+        <tr><td>COS</td><td>cos(X)</td><td>ACOS</td><td>%</td></tr>
+        <tr><td>TAN</td><td>tan(X)</td><td>ATAN</td><td>%CHG</td></tr>
+        <tr><td>ENTER</td><td>Push stack / terminate entry</td><td>LASTx</td><td>SHOW</td></tr>
+        <tr><td>x↔y</td><td>Swap X and Y</td><td>STACK</td><td>TAPE</td></tr>
+        <tr><td>+/-</td><td>Change sign of X</td><td>PMT*</td><td>FV*</td></tr>
+        <tr><td>E</td><td>Begin exponent entry</td><td>—</td><td>—</td></tr>
+        <tr><td>←</td><td>Backspace / clear X</td><td>CLEAR</td><td>UNDO</td></tr>
+        <tr><td>CONST</td><td>Constants</td><td>TIME</td><td>dB*</td></tr>
+        <tr><td>7</td><td>7</td><td>CIRC*</td><td>SOLVE</td></tr>
+        <tr><td>8</td><td>8</td><td>SPHERE*</td><td>∫</td></tr>
+        <tr><td>9</td><td>9</td><td>CYL*</td><td>ƒ(x)</td></tr>
+        <tr><td>÷</td><td>Y ÷ X</td><td>MOD</td><td>VDIV*</td></tr>
+        <tr><td>↰</td><td>f-shift (gold) — activate f labels</td><td>—</td><td>—</td></tr>
+        <tr><td>4</td><td>4</td><td>→θ,r</td><td>→x,y</td></tr>
+        <tr><td>5</td><td>5</td><td>→HR</td><td>→HMS</td></tr>
+        <tr><td>6</td><td>6</td><td>→DEG</td><td>→RAD</td></tr>
+        <tr><td>×</td><td>Y × X</td><td>PARL</td><td>HYPOT</td></tr>
+        <tr><td>↱</td><td>g-shift (blue) — activate g labels</td><td>—</td><td>—</td></tr>
+        <tr><td>1</td><td>1</td><td>→kg</td><td>→lb</td></tr>
+        <tr><td>2</td><td>2</td><td>→°C</td><td>→°F</td></tr>
+        <tr><td>3</td><td>3</td><td>→cm</td><td>→in</td></tr>
+        <tr><td>−</td><td>Y − X</td><td>→L</td><td>→gal</td></tr>
+        <tr><td>C</td><td>Clear X (CLx) / dismiss error</td><td>—</td><td>—</td></tr>
+        <tr><td>0</td><td>0</td><td>COPY</td><td>PASTE</td></tr>
+        <tr><td>.</td><td>Decimal point</td><td>FRAC</td><td>—</td></tr>
+        <tr><td>UNIT</td><td>Enable units / open unit picker</td><td>→BASE</td><td>TO</td></tr>
+        <tr><td>+</td><td>Y + X</td><td>HEX</td><td>HMS+</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout info" style="margin-top:40px">
+      <strong>Error recovery reminder:</strong> Any error automatically restores the full stack and unit annotations to their state before the failed operation. You will never lose work to a calculation error — just press any key to dismiss and continue.
+    </div>
+
+  </main>
+</div>
+
+<footer class="wrap foot">
+  <span>&copy; 2026 Stack32. Not affiliated with or endorsed by HP.</span>
+  <a href="docs.html">Manual</a>
+  <a href="support.html">Support</a>
+  <a href="privacy.html">Privacy</a>
+</footer>
+<script src="assets/viewer.js"></script>
+<script>
+  // Marks the section being read in the contents.
+  const links = new Map([...document.querySelectorAll('.docs-sidebar a')].map(a => [a.hash.slice(1), a]));
+  const heads = [...document.querySelectorAll('.docs-content h2[id]')];
+  const mark = () => {
+    const at = heads.filter(h => h.getBoundingClientRect().top < 120).pop() || heads[0];
+    links.forEach((a, id) => a.classList.toggle('here', id === at.id));
+  };
+  addEventListener('scroll', mark, { passive: true });
+  mark();
+</script>
+</body>
+</html>

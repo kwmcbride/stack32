@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stack32 support</title>
+  <meta name="description" content="Help with Stack32: common questions about RPN, units, equations and the beta.">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="wrap top">
+  <span class="home"><img src="assets/icon.svg" alt="" width="34" height="34">Stack32</span>
+  <nav aria-label="Pages">
+    <a href="docs.html">Manual</a>
+    <a href="support.html" aria-current="page">Support</a>
+  </nav>
+</header>
+
+<main class="wrap">
+<div class="page-head">
+  <h1>Support</h1>
+  <p>Most answers are below or in the <a href="docs.html">manual</a>.</p>
+</div>
+<div class="reading">
+  <details>
+    <summary>What is RPN and why should I use it?</summary>
+    <div>RPN (Reverse Polish Notation) means you enter operands first, then the operator. To add 3 and 4, press <code>3</code> <code>ENTER</code> <code>4</code> <code>+</code>. There are no parentheses to manage and no equals key. Once learned, RPN is significantly faster for chained calculations because intermediate results stay on the stack without retyping.</div>
+  </details>
+  <details>
+    <summary>How do I enter a negative number?</summary>
+    <div>Type the number first, then press <code>+/-</code> to change its sign. For example, to enter −3.14, press <code>3</code> <code>.</code> <code>1</code> <code>4</code> <code>+/-</code>.</div>
+  </details>
+  <details>
+    <summary>How do I use the solver?</summary>
+    <div>Press the blue shift key, then <code>7</code> (labeled SOLVE). Tap <code>+</code> to enter an equation, for example <code>A*X^2+B*X+C=0</code>, or tap the books icon for built-in ones. Choose the unknown, enter the known values and tap Solve. The result goes to X. If there are several solutions, set an initial guess near the one you want, or tap All roots to scan a range. See the <a href="docs.html#solver">equations documentation</a> for details.</div>
+  </details>
+  <details>
+    <summary>What does the UNIT button do?</summary>
+    <div>Press <code>UNIT</code> to attach a physical unit to the number in X (e.g. m, kg, m/s²). The first press turns on Units mode. Units then carry through arithmetic: 5 m times 3 m gives 15 m². To convert, tap the unit in the display, or press the blue shift key and then <code>UNIT</code> (labeled TO). To turn Units mode off, hold <code>UNIT</code>.</div>
+  </details>
+  <details>
+    <summary>How do I put a formula on a key?</summary>
+    <div>Hold a key with an empty or shaded label, such as <code>E</code>. Tap Library, choose an equation and tap Save. The label and the order of the inputs are filled in for you. To remove one, hold the key and tap Clear Key. See <a href="docs.html#function-keys">function keys</a>.</div>
+  </details>
+  <details>
+    <summary>How do I store and recall values?</summary>
+    <div>Press <code>STO</code> and the keys show letters A–Z. Tap a letter to store X in that register (e.g. the <code>√x</code> key is A). Press <code>RCL</code> and then a letter to recall it. To list all registers, press <code>STO</code> or <code>RCL</code>, then <code>+</code> (labeled MENU).</div>
+  </details>
+  <details>
+    <summary>The display shows an error in red. What happened?</summary>
+    <div>Common causes are division by zero, the logarithm of zero or a negative number, the square root of a negative number, and adding incompatible units. Press any key to dismiss the error. That key press does nothing else, and the stack is as it was before the operation. See the <a href="docs.html#errors">error reference</a>.</div>
+  </details>
+  <details>
+    <summary>How do I change the display to scientific notation?</summary>
+    <div>Tap the format indicator at the top right of the display (e.g. FIX 4) and choose SCI. Use the stepper to set the digits. The other formats are FIX (fixed decimal places), ENG (exponents in multiples of 3) and ALL (up to 11 significant digits).</div>
+  </details>
+  <details>
+    <summary>Which devices does Stack32 run on?</summary>
+    <div>iPhone and iPad with iOS or iPadOS 17 or later, in beta. An Android version, for Android 8 or later, is in testing. There is no separate Mac version, but the iPad app can run on a Mac with Apple silicon. With a keyboard you can <a href="docs.html#keyboard">type instead of tapping</a>.</div>
+  </details>
+  <details>
+    <summary>Does Stack32 require internet access?</summary>
+    <div>No. Stack32 works entirely offline. It has no network features and requires no internet connection or account.</div>
+  </details>
+
+  <h2 id="contact">Report a problem or ask a question</h2>
+  <p>Write to <a href="mailto:mcbride.appsupport@gmail.com">mcbride.appsupport@gmail.com</a>. On iPhone and iPad you can also open TestFlight, select Stack32 and tap Send Beta Feedback.</p>
+  <p>Include your device, the keys you pressed and the result you expected. Check screenshots for private calculations before sending.</p>
+</div>
+</main>
+
+<footer class="wrap foot">
+  <span>&copy; 2026 Stack32</span>
+  <a href="docs.html">Manual</a>
+  <a href="support.html">Support</a>
+  <a href="privacy.html">Privacy</a>
+</footer>
+</body>
+</html>
