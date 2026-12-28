@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Stack32 manual</title>
-  <meta name="description" content="How to use Stack32, the RPN calculator for iPhone, iPad and Android: units, equations, function keys, statistics and every key.">
+  <title>Kilotorr SC32 manual</title>
+  <meta name="description" content="How to use Kilotorr SC32, the RPN calculator for iPhone, iPad and Android: units, equations, function keys, statistics and every key.">
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/icon-180.png">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <header class="wrap top">
-  <span class="home"><img src="assets/icon.svg" alt="" width="34" height="34">Stack32</span>
+  <span class="home"><img src="assets/icon.svg" alt="" width="34" height="34">Kilotorr SC32</span>
   <nav aria-label="Pages">
     <a href="docs.html" aria-current="page">Manual</a>
     <a href="support.html">Support</a>
@@ -19,7 +19,7 @@
 </header>
 
 <div class="wrap page-head">
-  <h1>Stack32 manual</h1>
+  <h1>Kilotorr SC32 manual</h1>
   <p>Every key and tool, with worked examples. If RPN is new to you, start with the <a href="#rpn">stack</a>.</p>
 </div>
 
@@ -65,12 +65,12 @@
 
     <!-- ── Introduction ── -->
     <h2 id="intro">Introduction</h2>
-    <p>Stack32 is a scientific calculator built around the Reverse Polish Notation (RPN) input model, inspired by the HP 32SII. RPN places operators <em>after</em> their operands, which eliminates the need for parentheses, reduces keystrokes in chain calculations, and makes intermediate results visible at every step.</p>
+    <p>Kilotorr SC32 is a scientific calculator built around the Reverse Polish Notation (RPN) input model, inspired by the HP 32SII. RPN places operators <em>after</em> their operands, which eliminates the need for parentheses, reduces keystrokes in chain calculations, and makes intermediate results visible at every step.</p>
     <p>Engineers and scientists who learned on classic RPN calculators will feel immediately at home. If you are new to RPN, the <a href="#rpn">RPN Stack</a> section walks through the fundamentals in detail.</p>
-    <p>Stack32 extends the classic model with features that make it genuinely useful for modern work: unit-aware arithmetic with dimensional analysis, a built-in equation solver, numeric integration, function graphing, and a comprehensive unit catalog spanning 21 physical categories.</p>
+    <p>The SC32 extends the classic model with features that make it genuinely useful for modern work: unit-aware arithmetic with dimensional analysis, a built-in equation solver, numeric integration, function graphing, and a comprehensive unit catalog spanning 21 physical categories.</p>
 
     <div class="callout info">
-      <strong>First launch:</strong> When you open Stack32 for the first time, the display shows <code>0.0000</code> in X. The indicators read <strong>DEG</strong> and <strong>FIX 4</strong>. All 26 memory registers are zero.
+      <strong>First launch:</strong> When you open the SC32 for the first time, the display shows <code>0.0000</code> in X. The indicators read <strong>DEG</strong> and <strong>FIX 4</strong>. All 26 memory registers are zero.
     </div>
 
     <!-- ── Quick Tour ── -->
@@ -93,7 +93,7 @@
 
     <!-- ── Keyboard Layout ── -->
     <h2 id="layout">Keyboard Layout</h2>
-    <p>Stack32 has 7 rows of keys. The top two rows have six keys each. The third row has a double-width ENTER and four single keys. The last four rows each have five keys.</p>
+    <p>The SC32 has 7 rows of keys. The top two rows have six keys each. The third row has a double-width ENTER and four single keys. The last four rows each have five keys.</p>
     <p>Every key has up to three functions:</p>
     <ul>
       <li><strong>Primary</strong> — the label on the key face, executed directly.</li>
@@ -215,7 +215,7 @@
 
     <!-- ── RPN Stack ── -->
     <h2 id="rpn">RPN Stack</h2>
-    <p>Stack32 uses a classic 4-level stack with registers T (top), Z, Y, and X (bottom). All arithmetic operations consume their operands from X and Y and deposit the result into X. The stack is the core of all calculation in Stack32.</p>
+    <p>The SC32 uses a classic 4-level stack with registers T (top), Z, Y, and X (bottom). All arithmetic operations consume their operands from X and Y and deposit the result into X. The stack is the core of all calculation in the SC32.</p>
 
     <h3>Stack registers</h3>
     <table class="doc-table">
@@ -251,7 +251,7 @@
     </table>
 
     <h3>Last X</h3>
-    <p>Stack32 records the value of X just before each arithmetic or scientific operation into a hidden "Last X" register. Pressing <span class="key-badge gold">f ENTER</span> (LASTx) pushes Last X onto the stack. This is useful for error recovery, reusing the same operand, and chain calculations.</p>
+    <p>The SC32 records the value of X just before each arithmetic or scientific operation into a hidden "Last X" register. Pressing <span class="key-badge gold">f ENTER</span> (LASTx) pushes Last X onto the stack. This is useful for error recovery, reusing the same operand, and chain calculations.</p>
     <p><strong>Example</strong> — divide 36 and 48 both by 6:</p>
     <pre>6 ENTER 36 x↔y ÷   → 6    |   f ENTER [Last X = 6]   48 x↔y ÷   → 8</pre>
 
@@ -272,7 +272,7 @@
     <p>During digit entry, <span class="key-badge">←</span> removes the last digit typed. If entry is complete (stack lift is enabled), <span class="key-badge">←</span> clears X to 0.</p>
 
     <h3>Limits</h3>
-    <p>Stack32 uses 64-bit double-precision floating-point (IEEE 754), giving approximately 15–16 significant decimal digits and a range of roughly ±10<sup>308</sup>. Overflow produces <code>OVERFLOW</code>; underflow rounds to zero.</p>
+    <p>The SC32 uses 64-bit double-precision floating-point (IEEE 754), giving approximately 15–16 significant decimal digits and a range of roughly ±10<sup>308</sup>. Overflow produces <code>OVERFLOW</code>; underflow rounds to zero.</p>
 
     <!-- ── Arithmetic ── -->
     <h2 id="arithmetic">Arithmetic</h2>
@@ -381,7 +381,7 @@ g SIN                  <span class="cmt">→ stack lift; X = π</span>
 
     <!-- ── Statistics ── -->
     <h2 id="statistics">Statistics</h2>
-    <p>Stack32 accumulates data in six internal sigma registers: n, Σx, Σx², Σy, Σy², Σxy. Each Σ+ takes a pair: x from the X register and y from the Y register.</p>
+    <p>The SC32 accumulates data in six internal sigma registers: n, Σx, Σx², Σy, Σy², Σxy. Each Σ+ takes a pair: x from the X register and y from the Y register.</p>
 
     <h3>Accumulating data</h3>
     <p>For one-variable data, enter each value and press <span class="key-badge">Σ+</span>. X then shows the count n, and the next number replaces it. For 2, 5, 8 and 11:</p>
@@ -429,7 +429,7 @@ g Σ+               <span class="cmt">→ m = 1.99, b = 0.05, r = 0.998652</span
 
     <!-- ── Memory ── -->
     <h2 id="memory">Memory Registers (A–Z)</h2>
-    <p>Stack32 provides 26 named registers, A through Z. Each register stores a single real number. Registers persist across sessions — values stored in a previous session are available when you reopen the app.</p>
+    <p>The SC32 provides 26 named registers, A through Z. Each register stores a single real number. Registers persist across sessions — values stored in a previous session are available when you reopen the app.</p>
 
     <h3>Letter assignments</h3>
     <p>Every key in the top five rows has a letter, except the gold shift key. When you press STO or RCL, the keypad transforms: each key with a letter shows it in amber. Tap the key to complete the operation.</p>
@@ -489,7 +489,7 @@ STO            <span class="cmt">→ keypad transforms to letter-pick mode</span
 
     <!-- ── Units Mode ── -->
     <h2 id="units">Units Mode</h2>
-    <p>A number in Stack32 can carry a unit. The calculator then does the unit work with the arithmetic: it converts mixed units, combines them when you multiply or divide, and refuses sums that make no physical sense.</p>
+    <p>A number in the SC32 can carry a unit. The calculator then does the unit work with the arithmetic: it converts mixed units, combines them when you multiply or divide, and refuses sums that make no physical sense.</p>
 
     <h3>First calculation: weight of a 75 kg mass</h3>
     <ol>
@@ -497,7 +497,7 @@ STO            <span class="cmt">→ keypad transforms to letter-pick mode</span
       <li>Tap <strong>kg</strong>, or type part of its name in the search box. The unit appears beside the number.</li>
       <li>Key in 9.81. The 75 kg moves up to Y, so you do not need ENTER.</li>
       <li>Press <span class="key-badge">UNIT</span> and choose <strong>m/s²</strong>.</li>
-      <li>Press <span class="key-badge">×</span>. The result is <strong>735.75 N</strong>. Stack32 recognised kg·m/s² as newtons.</li>
+      <li>Press <span class="key-badge">×</span>. The result is <strong>735.75 N</strong>. The SC32 recognised kg·m/s² as newtons.</li>
     </ol>
     <div class="shots">
       <figure class="shot"><a href="assets/manual/unit-picker.jpg"><img src="assets/manual/unit-picker.jpg" alt="UNIT opens the picker for X." width="590" height="1279" loading="lazy"></a><figcaption>UNIT opens the picker for X.</figcaption></figure>
@@ -629,7 +629,7 @@ TO [ft]            <span class="cmt">→ 6.3333 ft</span></pre>
 
     <!-- ── Unit Catalog ── -->
     <h2 id="unit-catalog">Unit Catalog</h2>
-    <p>Stack32 includes over 100 units across 21 physical categories. All SI base units are included, along with common imperial and US-customary units.</p>
+    <p>The SC32 includes over 100 units across 21 physical categories. All SI base units are included, along with common imperial and US-customary units.</p>
 
     <h3>Length</h3>
     <table class="doc-table">
@@ -687,7 +687,7 @@ TO [ft]            <span class="cmt">→ 6.3333 ft</span></pre>
 
     <!-- ── Conversions ── -->
     <h2 id="conversions">Dedicated Conversion Keys</h2>
-    <p>In addition to the unit picker, Stack32 provides dedicated one-touch conversion keys for the most common unit pairs. The keys 1, 2, 3 and − hold a unit pair each. If X has no unit, it is taken to be in the other unit of the pair. The result is tagged with its unit, which turns units mode on.</p>
+    <p>In addition to the unit picker, the SC32 provides dedicated one-touch conversion keys for the most common unit pairs. The keys 1, 2, 3 and − hold a unit pair each. If X has no unit, it is taken to be in the other unit of the pair. The result is tagged with its unit, which turns units mode on.</p>
     <p>For example, <code>10</code> then <span class="key-badge gold">f 3</span> gives 25.4 cm, because a plain 10 is taken as inches. <span class="key-badge blue">g 3</span> changes it back.</p>
     <p>Hold 1, 2, 3 or − to choose a different pair. Pick the f unit first, and the g unit is then limited to the same kind. The key labels change to match. The defaults are listed below.</p>
     <div class="shots">
@@ -738,7 +738,7 @@ f STO, tap ×       <span class="cmt">→ −5 + 10i</span></pre>
 
     <!-- ── Fractions ── -->
     <h2 id="fractions">Fractions</h2>
-    <p>Stack32 can display the X register as the nearest fraction, making it useful for workshop calculations, cooking, and anywhere fractional measurements are preferred.</p>
+    <p>The SC32 can display the X register as the nearest fraction, making it useful for workshop calculations, cooking, and anywhere fractional measurements are preferred.</p>
 
     <h3>Enabling fraction display</h3>
     <p>Press <span class="key-badge gold">f .</span> (FRAC) to toggle fraction display on or off. When on, the annunciator shows <code>FRAC</code> and X is displayed as a fraction, so 2.375 reads <code>2 3/8</code>. A number you are still typing stays decimal until you press ENTER or an operation.</p>
@@ -964,7 +964,7 @@ Solve for I   <span class="cmt">→ 0.0100, or 1% a month</span></pre>
     </div>
 
     <div class="callout">
-      <strong>Check the letter next to Over.</strong> Stack32 starts with X if the formula has one, otherwise the first letter. In this example that is A, and integrating over A answers a different question.
+      <strong>Check the letter next to Over.</strong> The SC32 starts with X if the formula has one, otherwise the first letter. In this example that is A, and integrating over A answers a different question.
     </div>
 
     <h3>More examples</h3>
@@ -1020,13 +1020,13 @@ Solve for I   <span class="cmt">→ 0.0100, or 1% a month</span></pre>
 
     <!-- ── Clipboard ── -->
     <h2 id="clipboard">Clipboard</h2>
-    <p>Stack32 can exchange numbers with other iOS apps via the system clipboard.</p>
+    <p>The SC32 can exchange numbers with other iOS apps via the system clipboard.</p>
 
     <h3>Copy (<span class="key-badge gold">f 0</span>)</h3>
     <p>Copies X in the current display format (e.g., FIX 4 copies 4 decimal places). Copied text has no separators between thousands. Use <code>ALL</code> to copy up to 12 significant digits. The display shows <code>COPIED</code> until the next key.</p>
 
     <h3>Paste (<span class="key-badge blue">g 0</span>)</h3>
-    <p>Reads the clipboard and pushes the parsed number onto the stack. Stack32 handles both period (<code>.</code>) and comma (<code>,</code>) decimal separators automatically. This correctly handles European formats such as <code>1.234,56</code> (= 1234.56) as well as US format <code>1,234.56</code>. A single comma with no period is read as a decimal, so <code>1,234</code> becomes 1.234.</p>
+    <p>Reads the clipboard and pushes the parsed number onto the stack. The SC32 handles both period (<code>.</code>) and comma (<code>,</code>) decimal separators automatically. This correctly handles European formats such as <code>1.234,56</code> (= 1234.56) as well as US format <code>1,234.56</code>. A single comma with no period is read as a decimal, so <code>1,234</code> becomes 1.234.</p>
     <p>If the clipboard has no text the display shows <code>NO TEXT</code>. If the text is not a number it shows <code>INVALID</code>. The stack is unchanged.</p>
 
     <!-- ── Display Modes ── -->
@@ -1198,7 +1198,7 @@ Solve for I   <span class="cmt">→ 0.0100, or 1% a month</span></pre>
 </div>
 
 <footer class="wrap foot">
-  <span>&copy; 2026 Stack32. Not affiliated with or endorsed by HP.</span>
+  <span>&copy; 2026 Kilotorr SC32. Not affiliated with or endorsed by HP.</span>
   <a href="docs.html">Manual</a>
   <a href="support.html">Support</a>
   <a href="privacy.html">Privacy</a>
