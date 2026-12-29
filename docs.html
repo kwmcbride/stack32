@@ -162,7 +162,7 @@
         <tr><td><span class="annkey f">f</span> or <span class="annkey g">g</span></td><td>Shift state: gold f or blue g is pending</td></tr>
         <tr><td><code>,</code></td><td>Comma decimal is on</td></tr>
         <tr><td><code>FRAC</code></td><td>Fraction display mode is active</td></tr>
-        <tr><td><code>UNIT</code> or unit symbol</td><td>Units mode is on and Settings → Units → Annunciator is chosen; shows the unit of X when it has one</td></tr>
+        <tr><td><code>UNIT</code> or unit symbol</td><td>Units are on and Settings → Units → Show unit → Top row is chosen; shows the unit of X when it has one</td></tr>
         <tr><td><code>HEX</code> / <code>OCT</code> / <code>BIN</code></td><td>Number base, when not decimal</td></tr>
         <tr><td><code>FIX n</code> / <code>SCI n</code> / <code>ENG n</code> / <code>ALL</code></td><td>Current number display mode</td></tr>
       </tbody>
@@ -178,7 +178,7 @@
       <li><strong>Gear</strong> opens settings.</li>
       <li><strong>DEG</strong> shows the DEG, RAD and GRAD choices.</li>
       <li><strong>The unit</strong> of X converts it. In the top row it reads UNIT when X has none, and attaches one.</li>
-      <li><strong>FIX 4</strong> changes the number format, digits, theme, layout and fractions.</li>
+      <li><strong>FIX 4</strong> opens settings at Numbers, for the format and digits.</li>
     </ul>
     <div class="shots">
       <figure class="shot"><a href="assets/manual/keypad.jpg"><img src="assets/manual/keypad.jpg" alt="12 ENTER 34. Y is above X." width="590" height="1279" loading="lazy"></a><figcaption>12 ENTER 34. Y is above X.</figcaption></figure>
@@ -187,12 +187,12 @@
     </div>
 
     <h3 id="themes">Screen themes</h3>
-    <p>Tap <strong>FIX 4</strong>, then tap a sample to change the colours of the screen. The choices are Green, Charcoal, Backlit, LCD, Pink LCD, Blue LCD, Violet, Red LED and Amber. Scroll down and turn on <strong>Frame</strong> to put a dark frame around the screen. It works with every theme. Both choices are remembered.</p>
+    <p>Tap the gear, then tap a sample under Look to change the colours of the screen. The choices are Green, Charcoal, Backlit, LCD, Pink LCD, Blue LCD, Violet, Red LED and Amber. <strong>Frame</strong> chooses what surrounds the screen: Off, Plain, Nameplate or Black glass. Each works with every theme. Both choices are remembered.</p>
     <p>LCD and Pink LCD draw everything in one dark colour, so errors and the shift indicators are not coloured. Red LED and Amber are easy on the eyes in the dark.</p>
     <div class="shots">
       <figure class="shot"><a href="assets/manual/theme-red.jpg"><img src="assets/manual/theme-red.jpg" alt="Red LED." width="590" height="1279" loading="lazy"></a><figcaption>Red LED.</figcaption></figure>
       <figure class="shot"><a href="assets/manual/theme-pink.jpg"><img src="assets/manual/theme-pink.jpg" alt="Pink LCD." width="590" height="1279" loading="lazy"></a><figcaption>Pink LCD.</figcaption></figure>
-      <figure class="shot"><a href="assets/manual/theme-frame.jpg"><img src="assets/manual/theme-frame.jpg" alt="LCD with the frame." width="590" height="1279" loading="lazy"></a><figcaption>LCD with the frame.</figcaption></figure>
+      <figure class="shot"><a href="assets/manual/theme-frame.jpg"><img src="assets/manual/theme-frame.jpg" alt="LCD with the Plain frame." width="590" height="1279" loading="lazy"></a><figcaption>LCD with the Plain frame.</figcaption></figure>
     </div>
 
     <h3>SHOW — temporary full precision</h3>
@@ -511,11 +511,11 @@ STO            <span class="cmt">→ keypad transforms to letter-pick mode</span
       <li><strong>Off:</strong> hold <span class="key-badge">UNIT</span> for 0.6 s. All units are removed and the numbers stay as they are.</li>
       <li><strong>Remove one unit:</strong> press <span class="key-badge">UNIT</span> and tap Clear. The number in X is unchanged.</li>
     </ul>
-    <p>The unit is shown in a column beside its number. Settings → Units → Annunciator shows the unit of X in the top row instead, or UNIT when X has none.</p>
+    <p>The unit is shown in a column beside its number. Settings → Units → Show unit → Top row shows the unit of X in the top row instead, or UNIT when X has none.</p>
 
     <h3>Finding a unit</h3>
     <ul>
-      <li><strong>Search</strong> matches symbols, names and categories, in British or American spelling: <code>meter</code>, <code>metre</code>, <code>force</code>.</li>
+      <li><strong>Search</strong> matches symbols, names and categories, in British or American spelling: <code>meter</code>, <code>metre</code>, <code>force</code>. Return picks the best match, so <code>ft</code> and Return attaches feet.</li>
       <li><strong>All</strong> narrows the list to one category.</li>
       <li><strong>The star</strong> turns on favorites editing. Tap units to add or remove them, then tap the checkmark. Favorites and recent units are listed first.</li>
     </ul>
@@ -574,25 +574,25 @@ TO [ft]            <span class="cmt">→ 6.3333 ft</span></pre>
     </div>
 
     <h3 id="temperature">Temperatures</h3>
-    <p>°C and °F are readings on a scale, not amounts, so they follow stricter rules:</p>
+    <p>°C and °F are readings on a scale. Δ°C and Δ°F are differences between readings.</p>
     <ul>
       <li><strong>Converting</strong> works as usual: 20 °C is 68 °F.</li>
-      <li><strong>Warming or cooling</strong> by some degrees: give the change in K. 20 °C + 5 K = 298.15 K, and TO °C gives 25 °C.</li>
-      <li><strong>Adding two °C readings</strong> adds absolute temperatures, which is rarely what you want: 20 °C + 5 °C = 571.3 K.</li>
-      <li><strong>Multiplying or dividing</strong> is refused with <code>°C: USE ΔT UNIT</code>. Use K or °R.</li>
+      <li><strong>Warming or cooling</strong> by some degrees: what you add is taken as a number of degrees. 70 °F + 10 °F = 80 °F, and 20 °C + 5 K is 25 °C. Different units give K, unless Preserve input units is on.</li>
+      <li><strong>Subtracting two readings</strong> gives the difference: 70 °F − 50 °F = 20 Δ°F.</li>
+      <li><strong>Multiplying or dividing</strong> a reading is refused with <code>°C: USE ΔT UNIT</code>. Use Δ°C, Δ°F, K or °R. These also go into compound units.</li>
     </ul>
 
     <h3 id="compound">Compound units</h3>
-    <p>Units that are not in the list can be built from ones that are. To attach kg/(m·s²):</p>
+    <p>Units that are not in the list can be built from ones that are. To build kg/(m·s²):</p>
     <ol>
       <li>Press <span class="key-badge">UNIT</span> and tap <strong>Compound unit</strong>.</li>
       <li>Tap <strong>kg</strong>. It goes to the top half of the fraction, which is outlined.</li>
-      <li>Tap <strong>denom</strong>, then <strong>m</strong>, <strong>s</strong> and <strong>s</strong> again. Tapping a unit twice squares it.</li>
-      <li>Tap <strong>APPLY</strong>. If the combination has names, they are offered on the row below. Here, tapping Pa uses pascals instead.</li>
+      <li>Tap <strong>Denominator</strong>, then <strong>m</strong>, <strong>s</strong> and <strong>s</strong> again. Tapping a unit twice squares it.</li>
+      <li>The unit you get is shown beside <strong>Apply</strong>. If the combination already has a name, that is the one: here it is Pa, as mi over hr is mph. Tap <strong>Apply</strong>.</li>
     </ol>
-    <p>Compound units also work in TO. To convert a speed to ft/min, press <span class="key-badge blue">g UNIT</span>, tap Compound unit and build ft over min. APPLY becomes available once the unit fits the value.</p>
+    <p>Compound units also work in TO. To convert a speed to ft/min, press <span class="key-badge blue">g UNIT</span>, tap Compound unit and build ft over min. Apply becomes available once the unit fits the value.</p>
     <div class="shots">
-      <figure class="shot"><a href="assets/manual/unit-compound.jpg"><img src="assets/manual/unit-compound.jpg" alt="Building kg/(m·s²). Its named equivalents are offered below." width="590" height="1279" loading="lazy"></a><figcaption>Building kg/(m·s²). Its named equivalents are offered below.</figcaption></figure>
+      <figure class="shot"><a href="assets/manual/unit-compound.jpg"><img src="assets/manual/unit-compound.jpg" alt="Building kg/(m·s²), which is Pa." width="590" height="1279" loading="lazy"></a><figcaption>Building kg/(m·s²), which is Pa.</figcaption></figure>
     </div>
 
     <h3 id="own-units">Your own units</h3>
@@ -614,8 +614,8 @@ TO [ft]            <span class="cmt">→ 6.3333 ft</span></pre>
         <tr><td>Strict addition</td><td>+ and − need the same unit, not just the same kind.</td><td>6 ft + 4 in shows in ≠ ft</td></tr>
         <tr><td>Auto-scale results</td><td>SI results use a prefix that keeps the number between 1 and 1000 where possible.</td><td>25 kPa when on, 25,000 Pa when off</td></tr>
         <tr><td>Preserve input units</td><td>× and ÷ keep your units when no catalog unit fits the result.</td><td>10 lb ÷ 2 s = 5 lb/s when on, 2.268 kg/s when off</td></tr>
-        <tr><td>BASE target</td><td>The system used by <span class="key-badge gold">f UNIT</span> (→BASE).</td><td>2 km becomes 2000 m in SI, 6561.68 ft in Imperial</td></tr>
-        <tr><td>Display</td><td>Column shows the unit beside the number. Annunciator shows it in the top row.</td><td></td></tr>
+        <tr><td>→BASE</td><td>The system used by <span class="key-badge gold">f UNIT</span> (→BASE).</td><td>2 km becomes 2000 m in SI, 6561.68 ft in Imperial</td></tr>
+        <tr><td>Show unit</td><td>Column shows the unit beside the number. Top row shows it with the indicators.</td><td></td></tr>
       </tbody>
     </table>
     <div class="shots">
@@ -674,7 +674,7 @@ TO [ft]            <span class="cmt">→ 6.3333 ft</span></pre>
     <table class="doc-table">
       <thead><tr><th>Category</th><th>Units</th></tr></thead>
       <tbody>
-        <tr><td>Temperature</td><td>K (kelvin), °C, °F, °R (Rankine)</td></tr>
+        <tr><td>Temperature</td><td>K (kelvin), °C, °F, °R (Rankine), Δ°C, Δ°F</td></tr>
         <tr><td>Frequency</td><td>Hz, kHz, MHz, GHz, rpm</td></tr>
         <tr><td>Electric</td><td>V, mV, kV; A, mA, μA; Ω, kΩ, MΩ; F, μF, nF, pF; H, mH, μH; C (coulomb)</td></tr>
         <tr><td>Angle</td><td>rad, ° (degree), grad</td></tr>
@@ -1032,7 +1032,7 @@ Solve for I   <span class="cmt">→ 0.0100, or 1% a month</span></pre>
     <!-- ── Display Modes ── -->
     <h2 id="display-modes">Display Modes</h2>
     <p>Tap the format indicator at the top right of the display. Select FIX, SCI, ENG or ALL. Use the stepper to choose 0–9 digits. FIX switches to scientific notation when a number is too large or too small to show.</p>
-    <p>The same menu has the <a href="#themes">screen themes</a>, <strong>Frame</strong>, <strong>Show Y register</strong>, <strong>Left-justify</strong> and <strong>Fractions</strong>. Show Y register and Left-justify are also in settings.</p>
+    <p>The same page has <strong>Registers</strong>, <strong>Angle</strong>, <strong>Comma decimal</strong>, <strong>Left-justify</strong> and <strong>Fractions</strong>.</p>
 
     <table class="doc-table">
       <thead><tr><th>Mode</th><th>Key</th><th>Description</th><th>Example (1234.5678)</th></tr></thead>
@@ -1051,7 +1051,7 @@ Solve for I   <span class="cmt">→ 0.0100, or 1% a month</span></pre>
 
     <!-- ── Settings ── -->
     <h2 id="settings">Settings</h2>
-    <p>Tap the gear at the top left of the display, or swipe right from the left edge.</p>
+    <p>Tap the gear at the top left of the display, or swipe right from the left edge. The display stays in view and changes with each setting. <strong>Look</strong> has the theme, frame, font, shift colours and haptics, <strong>Numbers</strong> the format and layout, <strong>Units</strong> the unit options, and <strong>About</strong> the version and privacy policy.</p>
     <div class="shots">
       <figure class="shot"><a href="assets/manual/settings.jpg"><img src="assets/manual/settings.jpg" alt="Settings opens from the gear." width="590" height="1279" loading="lazy"></a><figcaption>Settings opens from the gear.</figcaption></figure>
     </div>
@@ -1063,20 +1063,26 @@ Solve for I   <span class="cmt">→ 0.0100, or 1% a month</span></pre>
       <li><strong>Gradians</strong> — 400 grad in a full circle. Used in some surveying applications.</li>
     </ul>
 
-    <h3>Show Y register</h3>
-    <p>When enabled, the display shows both Y (dimmer, above) and X (bright, below) simultaneously.</p>
+    <h3>Registers</h3>
+    <p>Choose what the display shows: X, X and Y, or the whole stack. Stack shows T, Z and Y small above X, each with its unit. Long numbers are drawn smaller to fit.</p>
 
     <h3>Left-justify and comma decimal</h3>
     <p>Left-justify aligns numbers to the left of the display. Comma decimal uses a comma for the decimal and periods between thousands.</p>
 
+    <h3>Font</h3>
+    <p>Choose Roboto Mono, Rajdhani or Segment for the numbers on the display, and Bold for heavier digits. Every font shows the same number of digits.</p>
+    <div class="shots">
+      <figure class="shot"><a href="assets/manual/font-segment.jpg"><img src="assets/manual/font-segment.jpg" alt="Segment on the LCD theme." width="590" height="1279" loading="lazy"></a><figcaption>Segment on the LCD theme.</figcaption></figure>
+    </div>
+
     <h3 id="shift-colours">Shift colours</h3>
-    <p>Choose the colours of the f and g keys and their labels: Gold and blue, Coral and aqua, Pink and sky, Lime and lilac, or Orange and violet. This manual shows Gold and blue.</p>
+    <p>Choose the colours of the f and g keys and their labels: Gold and blue, Coral and aqua, Pink and sky, Lime and lilac, Orange and violet, Orange and blue as on the original HP 32SII, or Green and lilac as on those made from 1999. This manual shows Gold and blue.</p>
 
     <h3>Units</h3>
-    <p>Open Units for the unit options. They are explained under <a href="#unit-settings">Unit settings</a>.</p>
+    <p>The unit options are explained under <a href="#unit-settings">Unit settings</a>.</p>
 
     <h3>Haptic feedback</h3>
-    <p>Enable or disable haptic feedback on key presses. When enabled, choose intensity: Light, Medium, or Heavy. Long-press actions always use heavy haptics regardless of this setting.</p>
+    <p>Choose Off, Light, Medium or Heavy for key presses. Long-press actions always use heavy haptics regardless of this setting.</p>
 
 
     <!-- ── Errors ── -->
@@ -1099,7 +1105,7 @@ Solve for I   <span class="cmt">→ 0.0100, or 1% a month</span></pre>
         <tr><td>NO DATA</td><td>Σ− for a point that is not in the data</td></tr>
         <tr><td>UNIT MISMATCH</td><td>Operands or conversion with incompatible dimensions</td></tr>
         <tr><td>UNIT ERROR</td><td>Function needs a plain number, or the root of a unit is not a whole power</td></tr>
-        <tr><td>°C: USE ΔT UNIT</td><td>°C and °F cannot be multiplied, divided or raised to a power; use K or °R</td></tr>
+        <tr><td>°C: USE ΔT UNIT</td><td>°C and °F cannot be multiplied, divided or raised to a power; use Δ°C, Δ°F, K or °R</td></tr>
         <tr><td>ft ≠ m</td><td>Different units with Strict addition on</td></tr>
         <tr><td>NO SOLUTION</td><td>Solver found no root</td></tr>
         <tr><td>SIGN REVERSAL</td><td>Solver found a jump or pole instead of a root</td></tr>
